@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Chengdu & Xiling Trip 2027</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --primary: #DC2626;
+      --primary-soft: #FEF2F2;
+      --snow: #0284C7;
+      --snow-soft: #F0F9FF;
+      --accent: #0F172A;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 96px;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    body.zone-snow {
+      --primary: #0284C7;
+      --primary-soft: #E0F2FE;
+    }
+
+    .cn-text {
+      font-family: 'Noto Sans SC', 'Noto Sans Thai', sans-serif;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 60%, #7F1D1D 100%);
+      color: #FFFFFF;
+      padding: 22px 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s ease;
+    }
+    body.zone-snow .hero {
+      background: linear-gradient(135deg, #0C4A6E 0%, #0F172A 60%, #0284C7 100%);
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: #E2E8F0;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+    }
+    .sync-dot.loading { background: #FBBF24; animation: pulse 1s infinite; }
+    .sync-dot.offline { background: #F87171; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ghost-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .ghost-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+    }
+
+    /* Quick Stats & Hotel Taxi Strip */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .stat-label { font-size: 11px; color: #CBD5E1; }
+    .stat-val { font-size: 15px; font-weight: 700; margin-top: 1px; }
+
+    /* Sticky Navigation & Day Pills */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 246, 250, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .day-nav-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-scroll {
+      flex: 1 1 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #CBD5E1 transparent;
+      user-select: none;
+    }
+    .day-scroll::-webkit-scrollbar { height: 5px; }
+    .day-scroll::-webkit-scrollbar-track { background: transparent; }
+    .day-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    .day-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .day-arrow {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+    }
+    .day-arrow:hover { border-color: var(--primary); color: var(--primary); }
+    .day-arrow.visible { display: inline-flex; }
+
+    @media (min-width: 768px) {
+      .day-scroll {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+      .day-arrow { display: none !important; }
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 7px 13px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .day-pill .dp-top { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .day-pill .dp-main { font-size: 13.5px; font-weight: 700; margin-top: 1px; white-space: nowrap; }
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .day-pill.active .dp-top { color: rgba(255, 255, 255, 0.85); }
+
+    /* Search & Hotel Quick Bar */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 12px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1 1 200px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .hotel-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+    .hotel-chip:hover { border-color: var(--primary); }
+
+    /* Period Header */
+    .period-group { margin-bottom: 18px; }
+    .period-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 2px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .period-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* Place Card */
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, opacity 0.2s, box-shadow 0.18s;
+    }
+    .place-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge.photo-b {
+      background: #EEF2FF;
+      color: #4338CA;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-photo-drawer {
+      display: none;
+      margin: 10px 0 8px;
+      padding: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      animation: fadeSlide 0.2s ease;
+    }
+    .card-photo-drawer.open {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .photo-thumb-wrap {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      height: 165px;
+      background: #E2E8F0;
+      border: 1px solid var(--border);
+    }
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .photo-thumb-wrap:hover img {
+      transform: scale(1.03);
+    }
+    .photo-zoom-tag {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Fullscreen Photo Lightbox */
+    .lightbox-img-box {
+      width: 100%;
+      max-height: 62vh;
+      background: #0F172A;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .lightbox-img-box img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+    .place-card.done {
+      opacity: 0.68;
+      background: #F8FAFC;
+    }
+    .place-card.done .place-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+    .badge.zone-cd { background: #FEF2F2; color: #B91C1C; }
+    .badge.zone-xl { background: #E0F2FE; color: #0369A1; }
+    .badge.time-b { background: #F1F5F9; color: #334155; }
+
+    .place-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      color: var(--text);
+    }
+    .place-cn {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .edit-chip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .edit-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .danger-btn {
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #DC2626;
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .danger-btn:hover { background: #FEE2E2; }
+
+    .check-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .meta-row {
+      font-size: 13px;
+      color: #334155;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .meta-row strong { color: var(--text); }
+
+    .tip-row {
+      font-size: 12.5px;
+      color: #475569;
+      border-left: 3px solid var(--primary);
+      padding-left: 9px;
+      margin: 8px 0 10px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .act-btn {
+      flex: 1 1 auto;
+      min-width: 105px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .act-btn.map {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .act-btn:active { transform: scale(0.98); }
+
+    /* Expenses View */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .b-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .b-card .lbl { font-size: 12px; color: var(--text-muted); }
+    .b-card .val { font-size: 20px; font-weight: 800; margin-top: 3px; }
+    .b-card .sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exp-amt { text-align: right; }
+    .exp-cny { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .exp-thb { font-size: 12px; color: var(--text-muted); }
+
+    /* Bottom Tab Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 6px;
+    }
+
+    /* Boarding Pass Cards */
+    .bp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin: 14px 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .bp-head {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bp-card.ret .bp-head {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    }
+    .bp-body { padding: 16px; }
+    .bp-route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+    .bp-code { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .bp-time { font-size: 15px; font-weight: 700; color: var(--primary); }
+    .bp-sub { font-size: 12px; color: var(--text-muted); }
+    .bp-plane {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .bp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .bp-cell {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .bp-cell .k { font-size: 11px; color: var(--text-muted); }
+    .bp-cell .v { font-size: 14px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .bp-cell .v.gate-highlight { color: #059669; }
+    .live-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+    }
+    .live-banner.warn {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .fab-btn {
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modals (Taxi Card & Add Forms) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 460px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .taxi-card-cn {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #0F172A;
+      background: #FEF9C3;
+      border: 2px dashed #CA8A04;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin: 14px 0;
+      word-break: break-word;
+    }
+
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="top-bar">
+        <div class="sync-pill">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncText">ซิงก์ข้อมูลสดจาก Google Sheet</span>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" onclick="refreshFromSheet(true)">🔄 รีเฟรช</button>
+          <a id="openSheetBtn" class="ghost-btn" href="#" target="_blank" style="display:none;">📊 แก้ใน Sheet</a>
+        </div>
+      </div>
+
+      <h1 id="tripTitle">Chengdu & Xiling Trip 2027 🐼🏂</h1>
+      <div id="tripSubtitle" class="hero-sub">22 – 28 Jan 2027 · เฉิงตู & ภูเขาหิมะซีหลิง</div>
+
+      <div class="quick-strip">
+        <div class="stat-box">
+          <div class="stat-label">เช็กอินแล้ว</div>
+          <div id="statProgress" class="stat-val">0 / 0 จุด</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">เรทเงินหยวน</div>
+          <div id="statRate" class="stat-val">1 ¥ = 4.85 ฿</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">ใช้จ่ายรวม</div>
+          <div id="statSpent" class="stat-val">¥0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Schedule View -->
+  <main id="scheduleView">
+    <div class="sticky-nav">
+      <div class="container">
+        <div class="day-nav-wrap">
+          <button id="dayPrevBtn" class="day-arrow" type="button" aria-label="เลื่อนซ้าย" onclick="scrollDays(-220)">‹</button>
+          <div id="dayPills" class="day-scroll"></div>
+          <button id="dayNextBtn" class="day-arrow" type="button" aria-label="เลื่อนขวา" onclick="scrollDays(220)">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="toolbar">
+        <input id="searchInput" class="search-input" type="search" placeholder="ค้นหาสถานที่, ชื่อจีน, สถานี Metro..." oninput="renderSchedule()">
+        <button class="hotel-chip" onclick="showHotelTaxi('chengdu')">🏨 โชว์แท็กซี่ไป รร.เฉิงตู</button>
+        <button class="hotel-chip" onclick="showHotelTaxi('xiling')">🏔️ รร. Xiling</button>
+      </div>
+
+      <div id="scheduleList"></div>
+    </div>
+  </main>
+
+  <!-- Flights Boarding Pass View -->
+  <section id="flightsView" style="display:none;">
+    <div class="container">
+      <div id="flightsContainer"></div>
+    </div>
+  </section>
+
+  <!-- Expenses View -->
+  <section id="expensesView" style="display:none;">
+    <div class="container">
+      <div class="budget-grid">
+        <div class="b-card">
+          <div class="lbl">รวมเงินหยวน (CNY)</div>
+          <div id="expTotalCny" class="val">¥0.00</div>
+          <div class="sub">ดึงสดจากชีต Expenses</div>
+        </div>
+        <div class="b-card">
+          <div class="lbl">แปลงเป็นเงินบาท (THB)</div>
+          <div id="expTotalThb" class="val">฿0</div>
+          <div id="expRateSub" class="sub">เรท 4.85 บาท/หยวน</div>
+        </div>
+        <div class="b-card">
+          <div class="lbl">หารเฉลี่ยต่อคน</div>
+          <div id="expPerPerson" class="val">฿0</div>
+          <div id="expTravelersSub" class="sub">สำหรับ 4 คน</div>
+        </div>
+      </div>
+
+      <div id="expenseList"></div>
+    </div>
+  </section>
+
+  <!-- Bottom Bar -->
+  <nav class="bottom-bar">
+    <div class="bottom-inner">
+      <button id="tabSched" class="tab-btn active" onclick="switchTab('schedule')">🗓️ แพลน</button>
+      <button id="tabFlight" class="tab-btn" onclick="switchTab('flights')">✈️ เที่ยวบิน</button>
+      <button id="tabExp" class="tab-btn" onclick="switchTab('expenses')">💰 งบทริป</button>
+      <button id="fabAdd" class="fab-btn" onclick="openAddModal()">+ เพิ่ม</button>
+    </div>
+  </nav>
+
+  <!-- Edit Flight Settings Modal -->
+  <div id="flightSettingsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('flightSettingsModal')">
+    <div class="modal-box">
+      <h3 style="margin:0 0 12px;">✈️ ตั้งค่าเที่ยวบิน & Realtime API (ซิงก์ชีต Settings)</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>สายการบิน</label>
+          <input id="fsAirline" type="text" placeholder="Thai AirAsia">
+        </div>
+        <div class="form-group">
+          <label>Booking Code (PNR)</label>
+          <input id="fsPnr" type="text" placeholder="PDH6NZ">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>น้ำหนักกระเป๋า / ชั้นโดยสาร</label>
+        <input id="fsBag" type="text" placeholder="Cabin Baggage 7kg · Economy">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>เที่ยวบินขาไป</label>
+          <input id="fsOutFlight" type="text" placeholder="FD562">
+        </div>
+        <div class="form-group">
+          <label>วันที่ขาไป</label>
+          <input id="fsOutDate" type="date" value="2027-01-22">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>เวลาขาไป</label>
+          <input id="fsOutTime" type="text" placeholder="22:10 -> 02:00 (+1)">
+        </div>
+        <div class="form-group">
+          <label>เส้นทางขาไป</label>
+          <input id="fsOutRoute" type="text" placeholder="DMK (T1) -> TFU (T1)">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>เที่ยวบินขากลับ</label>
+          <input id="fsRetFlight" type="text" placeholder="FD563">
+        </div>
+        <div class="form-group">
+          <label>วันที่ขากลับ</label>
+          <input id="fsRetDate" type="date" value="2027-01-28">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>เวลาขากลับ</label>
+          <input id="fsRetTime" type="text" placeholder="02:50 -> 04:55">
+        </div>
+        <div class="form-group">
+          <label>เส้นทางขากลับ</label>
+          <input id="fsRetRoute" type="text" placeholder="TFU (T1) -> DMK (T1)">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>AviationStack API Key (ไม่บังคับ — สมัครฟรีที่ aviationstack.com เพื่อดึง Gate อัตโนมัติ)</label>
+        <input id="fsApiKey" type="password" placeholder="เว้นว่างไว้เพื่อคงค่าเดิม หรือวาง Key ใหม่">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="act-btn map" style="flex:1;" onclick="submitFlightSettings()">บันทึกลง Settings</button>
+        <button class="act-btn" onclick="closeModal('flightSettingsModal')">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal (ดูรูปหน้าร้าน/จุดสังเกตขยายใหญ่) -->
+  <div id="photoLightboxModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('photoLightboxModal')">
+    <div class="modal-box" style="max-width:560px;">
+      <div style="font-size:12px;font-weight:700;color:#64748B;">🖼️ รูปจุดสังเกตหน้าร้าน / สถานที่จริง</div>
+      <div id="lbTitle" style="font-size:17px;font-weight:800;margin-top:3px;"></div>
+      <div id="lbCn" class="cn-text" style="font-size:15px;font-weight:700;color:var(--primary);margin-top:2px;"></div>
+      <div class="lightbox-img-box">
+        <img id="lbImg" src="" alt="Storefront preview" referrerpolicy="no-referrer">
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <button id="lbPrevBtn" class="act-btn" type="button" onclick="stepLightbox(-1)">‹ รูปก่อนหน้า</button>
+        <span id="lbCounter" style="font-size:12.5px;font-weight:700;color:#475569;">1 / 1</span>
+        <button id="lbNextBtn" class="act-btn" type="button" onclick="stepLightbox(1)">รูปถัดไป ›</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a id="lbMoreGoogle" class="act-btn map" style="flex:1;" href="#" target="_blank" rel="noopener">🔍 ดูรูปหน้าร้านเพิ่มบน Google</a>
+        <button class="act-btn" type="button" onclick="closeModal('photoLightboxModal')">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Taxi Fullscreen Modal -->
+  <div id="taxiModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('taxiModal')">
+    <div class="modal-box">
+      <div style="font-size:12px;font-weight:700;color:#64748B;">🚕 ยื่นหน้าจอนี้ให้คนขับแท็กซี่ / Didi ดูได้เลย</div>
+      <div id="taxiPlaceTh" style="font-size:17px;font-weight:800;margin-top:4px;"></div>
+      <div class="cn-text" style="font-size:14px;color:#475569;margin-top:8px;">师傅您好，请带我去：</div>
+      <div id="taxiPlaceCn" class="taxi-card-cn cn-text"></div>
+      <div id="taxiMetroHint" style="font-size:13px;color:#475569;margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="act-btn map" style="flex:1;" onclick="copyText(document.getElementById('taxiPlaceCn').innerText)">📋 ก๊อปชื่อจีน</button>
+        <button class="act-btn" onclick="closeModal('taxiModal')">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Schedule Modal -->
+  <div id="addSchedModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('addSchedModal')">
+    <div class="modal-box">
+      <h3 id="schedModalTitle" style="margin:0 0 12px;">+ เพิ่มจุดแวะใหม่ลง Google Sheet</h3>
+      <input id="fRowIndex" type="hidden" value="">
+      <div class="form-row">
+        <div class="form-group">
+          <label>วันที่</label>
+          <input id="fDate" type="date" value="2026-01-23">
+        </div>
+        <div class="form-group">
+          <label>ช่วงเวลา</label>
+          <select id="fPeriod">
+            <option value="เช้า">เช้า</option>
+            <option value="เที่ยง">เที่ยง</option>
+            <option value="เย็น">เย็น</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>เวลา (ถ้ามี)</label>
+          <input id="fTime" type="text" placeholder="เช่น 10:30">
+        </div>
+        <div class="form-group">
+          <label>โซน</label>
+          <select id="fZone">
+            <option value="Chengdu">Chengdu</option>
+            <option value="Xiling">Xiling</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>ชื่อสถานที่ / กิจกรรม *</label>
+        <input id="fTitle" type="text" placeholder="เช่น ศูนย์อนุรักษ์หมีแพนด้า">
+      </div>
+      <div class="form-group">
+        <label>ชื่อภาษาจีน (สำหรับก๊อปใส่ Didi / Amap)</label>
+        <input id="fCn" type="text" placeholder="เช่น 成都大熊猫繁育研究基地">
+      </div>
+      <div class="form-group">
+        <label>การเดินทาง / สถานี Metro</label>
+        <input id="fTransport" type="text" placeholder="เช่น Metro สาย 3 สถานี Panda Avenue ทางออก A">
+      </div>
+      <div class="form-group">
+        <label>ลิงก์ Google Maps (เว้นว่างให้สร้างอัตโนมัติได้)</label>
+        <input id="fMapUrl" type="url" placeholder="https://www.google.com/maps/...">
+      </div>
+      <div class="form-group">
+        <label>รูปภาพหน้าร้าน / จุดสังเกต (วาง URL รูป — คั่นหลายรูปด้วย | ได้)</label>
+        <input id="fImageUrl" type="text" placeholder="https://... (แก้ได้ทั้งตรงนี้และคอลัมน์ L ใน Sheet)">
+      </div>
+      <div class="form-group">
+        <label>ทริค / หมายเหตุ</label>
+        <input id="fNotes" type="text" placeholder="เช่น แนะนำไปถึงก่อน 08:30 น. แพนด้ากำลังกินไผ่">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button id="schedDeleteBtn" class="danger-btn" type="button" style="display:none;" onclick="confirmDeleteSchedule()">🗑️ ลบการ์ด</button>
+        <button id="schedSubmitBtn" class="act-btn map" style="flex:1;" onclick="submitSchedule()">บันทึกลง Sheet</button>
+        <button class="act-btn" onclick="closeModal('addSchedModal')">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Expense Modal -->
+  <div id="addExpModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('addExpModal')">
+    <div class="modal-box">
+      <h3 id="expModalTitle" style="margin:0 0 12px;">+ จดค่าใช้จ่ายลง Google Sheet</h3>
+      <input id="eRowIndex" type="hidden" value="">
+      <div class="form-row">
+        <div class="form-group">
+          <label>วันที่</label>
+          <input id="eDate" type="date" value="2026-01-23">
+        </div>
+        <div class="form-group">
+          <label>หมวดหมู่</label>
+          <select id="eCat">
+            <option value="Food">🍜 อาหาร / คาเฟ่</option>
+            <option value="Transport">🚇 รถไฟ / Didi / บัส</option>
+            <option value="Ticket">🎟️ ค่าเข้า / สกี</option>
+            <option value="Shopping">🛍️ ช้อปปิ้ง / ของฝาก</option>
+            <option value="Hotel">🏨 ที่พัก</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>รายการ *</label>
+        <input id="eItem" type="text" placeholder="เช่น หม้อไฟหมาล่า Chuanxi Bazi">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>จำนวนเงินหยวน (CNY) *</label>
+          <input id="eCny" type="number" step="0.01" placeholder="เช่น 268">
+        </div>
+        <div class="form-group">
+          <label>คนจ่าย</label>
+          <input id="ePayer" type="text" value="กองกลาง">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>หมายเหตุ</label>
+        <input id="eNote" type="text" placeholder="จ่ายผ่าน Alipay">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button id="expDeleteBtn" class="danger-btn" type="button" style="display:none;" onclick="confirmDeleteExpense()">🗑️ ลบ</button>
+        <button id="expSubmitBtn" class="act-btn map" style="flex:1;" onclick="submitExpense()">บันทึกลง Sheet</button>
+        <button class="act-btn" onclick="closeModal('addExpModal')">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="gas-shim.js"></script>
+  <script src="config.js"></script>
+  <script src="gas-shim.js"></script>
+  <script>
+    window.addEventListener("error", function(ev) {
+      var el = document.getElementById("scheduleList");
+      if (el && !el.innerHTML.trim()) {
+        el.innerHTML = "\x3cdiv class=\"empty-state\" style=\"color:#DC2626;border-color:#FCA5A5;\"\x3e" + "\u26a0\ufe0f \u0e1e\u0e1a\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14\u0e43\u0e19\u0e2a\u0e04\u0e23\u0e34\u0e1b\u0e15\u0e4c (\u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14 " + (ev.lineno || "?") + ":" + (ev.colno || "?") + " " + (ev.message || "") + ")\x3c/div\x3e";
+      }
+    });
+  </script>
+  <script>
+    var CACHE_KEY = "chengdu_trip_webapp_cache_v2";
+    var IS_GAS = typeof google !== "undefined" && google.script && google.script.run;
+
+    
+    var FALLBACK_DATA = {
+      spreadsheetUrl: "https:/\x2fdocs.google.com/spreadsheets/d/1uNOZUtT1uLJCEiWSNGtSoy6WasAz_zLkuhlLKBhouuk/edit",
+      updatedAt: "\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27\u0e2d\u0e2d\u0e1f\u0e44\u0e25\u0e19\u0e4c",
+      settings: {
+        tripTitle: "Chengdu \x26 Xiling Trip 2027 \ud83d\udc3c\ud83c\udfc2",
+        subtitle: "22 \u2013 28 Jan 2027 \u00b7 \u0e40\u0e09\u0e34\u0e07\u0e15\u0e39 \x26 \u0e20\u0e39\u0e40\u0e02\u0e32\u0e2b\u0e34\u0e21\u0e30\u0e0b\u0e35\u0e2b\u0e25\u0e34\u0e07 (4 \u0e04\u0e19)",
+        cnyRate: 4.85,
+        travelers: 4,
+        chengduHotel: "Jianguo Puyin Hotel Chengdu Taikoo Li Chunxi Road",
+        chengduHotelCn: "\u7155\u749e\u00b7\u9690\u9038\u6587\u5316\u9152\u5e97(\u6210\u90fd\u6625\u7199\u8def\u592a\u53e4\u91cc\u5e97)",
+        xilingHotel: "\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e1a\u0e19\u0e40\u0e02\u0e32 Xiling Snow Mountain",
+        xilingHotelCn: "\u897f\u5cad\u96ea\u5c71\u6620\u96ea\u9152\u5e97",
+        airline: "Thai AirAsia",
+        bookingCode: "PDH6NZ",
+        baggageInfo: "Cabin Baggage 7kg \u00b7 Economy \u00b7 Direct",
+        outboundFlight: "FD562",
+        outboundDate: "2027-01-22",
+        outboundTime: "22:10 -\x3e 02:00 (+1)",
+        outboundRoute: "DMK (Terminal 1) -\x3e TFU (Terminal 1)",
+        returnFlight: "FD563",
+        returnDate: "2027-01-28",
+        returnTime: "02:50 -\x3e 04:55",
+        returnRoute: "TFU (Terminal 1) -\x3e DMK (Terminal 1)",
+        hasFlightApiKey: false
+      },
+      schedule: [
+        { rowIndex: 2, date: "2027-01-22", dateLabel: "22 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "22:10", title: "\u0e1a\u0e34\u0e19\u0e02\u0e32\u0e44\u0e1b Thai AirAsia FD562 (DMK Terminal 1 -\x3e TFU)", chineseName: "\u5eca\u66fc\u56fd\u9645\u673a\u573a T1 -\x3e \u6210\u90fd\u5929\u5e9c\u56fd\u9645\u673a\u573a", transport: "\u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19\u0e2a\u0e19\u0e32\u0e21\u0e1a\u0e34\u0e19\u0e14\u0e2d\u0e19\u0e40\u0e21\u0e37\u0e2d\u0e07 \u0e2d\u0e32\u0e04\u0e32\u0e23 1 (\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28) \u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 19:15 \u0e19.", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Don+Mueang+International+Airport+Terminal+1", category: "Flight", notes: "Booking Code: PDH6NZ | \u0e1a\u0e34\u0e19\u0e15\u0e23\u0e07 2 \u0e0a\u0e21. 50 \u0e19\u0e32\u0e17\u0e35 | \u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e16\u0e37\u0e2d\u0e02\u0e36\u0e49\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07 7 \u0e01\u0e01.", imageUrl: "https:/\x2fp3.ssl.qhimgs1.com/t041a0e81c7c64f4a5d.jpg | https:/\x2fp5.ssl.qhimgs1.com/t01146a42b8c472a42f.jpg | https:/\x2fp0.ssl.qhimgs1.com/t01ded0c81888bcb95a.jpg", done: false },
+        { rowIndex: 3, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e0a\u0e49\u0e32", time: "02:00", title: "\u0e16\u0e36\u0e07\u0e2a\u0e19\u0e32\u0e21\u0e1a\u0e34\u0e19\u0e40\u0e09\u0e34\u0e07\u0e15\u0e39\u0e40\u0e17\u0e35\u0e22\u0e19\u0e1d\u0e39 (TFU) \x26 \u0e40\u0e02\u0e49\u0e32\u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21", chineseName: "\u7155\u749e\u00b7\u9690\u9038\u6587\u5316\u9152\u5e97(\u6210\u90fd\u6625\u7199\u8def\u592a\u53e4\u91cc\u5e97)", transport: "\u0e40\u0e23\u0e35\u0e22\u0e01 Didi 6 \u0e17\u0e35\u0e48\u0e19\u0e31\u0e48\u0e07\u0e2b\u0e32\u0e23 4 \u0e04\u0e19\u0e2a\u0e48\u0e07\u0e16\u0e36\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21 \u0e2b\u0e23\u0e37\u0e2d\u0e02\u0e36\u0e49\u0e19 Airport Bus \u0e2a\u0e32\u0e22 1 (24 \u0e0a\u0e21.) \u0e25\u0e07 IFS", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Chengdu+Tianfu+International+Airport", category: "Flight", notes: "\u0e40\u0e02\u0e49\u0e32\u0e1e\u0e31\u0e01\u0e1c\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e48 Jianguo Puyin Hotel \u0e19\u0e2d\u0e19\u0e15\u0e37\u0e48\u0e19\u0e2a\u0e32\u0e22\u0e44\u0e14\u0e49\u0e40\u0e15\u0e47\u0e21\u0e2d\u0e34\u0e48\u0e21", imageUrl: "https:/\x2fp1.ssl.qhimgs1.com/t0477a6607b4844e4d7.jpg | https:/\x2fp0.ssl.qhimgs1.com/t043096a17ce4b3609a.jpg | https:/\x2fp2.ssl.qhimgs1.com/t041528e72b6a9956d2.jpg", done: false },
+        { rowIndex: 4, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e0a\u0e49\u0e32", time: "10:30", title: "Chunxi Road (\u0e16\u0e19\u0e19\u0e04\u0e19\u0e40\u0e14\u0e34\u0e19\u0e0a\u0e38\u0e19\u0e0b\u0e35 \x26 \u0e2b\u0e21\u0e35\u0e41\u0e1e\u0e19\u0e14\u0e49\u0e32\u0e1b\u0e35\u0e19\u0e15\u0e36\u0e01 IFS)", chineseName: "\u6625\u7199\u8def\u6b65\u884c\u8857 / \u6210\u90fdIFS", transport: "\u0e40\u0e14\u0e34\u0e19\u0e08\u0e32\u0e01\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22 (Metro \u0e2a\u0e32\u0e22 2/3 \u0e2a\u0e16\u0e32\u0e19\u0e35 Chunxi Road \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 C/D)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Chunxi+Road+Chengdu", category: "Shopping", notes: "\u0e02\u0e36\u0e49\u0e19\u0e25\u0e34\u0e1f\u0e15\u0e4c\u0e15\u0e36\u0e01 IFS \u0e44\u0e1b\u0e0a\u0e31\u0e49\u0e19 7 \u0e16\u0e48\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e2b\u0e19\u0e49\u0e32\u0e2b\u0e21\u0e35\u0e41\u0e1e\u0e19\u0e14\u0e49\u0e32\u0e22\u0e31\u0e01\u0e29\u0e4c\u0e0a\u0e48\u0e27\u0e07\u0e2a\u0e32\u0e22\u0e04\u0e34\u0e27\u0e19\u0e49\u0e2d\u0e22", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t045712bced59f55c14.jpg | https:/\x2fp2.ssl.qhimgs1.com/t0491ae712721ae6478.jpg | https:/\x2fp3.ssl.qhimgs1.com/t04aed21a04e906a1dd.jpg", done: false },
+        { rowIndex: 5, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "12:00", title: "\ud83c\udf5c \u0e21\u0e37\u0e49\u0e2d\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07: Xie Man Lou \u0e1a\u0e30\u0e2b\u0e21\u0e35\u0e48\u0e21\u0e31\u0e19\u0e1b\u0e39 (\u0e2a\u0e32\u0e02\u0e32\u0e43\u0e01\u0e25\u0e49 IFS)", chineseName: "\u87f9\u6ee1\u697c\u00b7\u87f9\u9ec4\u9762 (\u6625\u7199\u8def\u592a\u53e4\u91cc\u5e97)", transport: "\u0e40\u0e14\u0e34\u0e19\u0e08\u0e32\u0e01\u0e15\u0e36\u0e01 IFS \u0e41\u0e04\u0e48 2 \u0e19\u0e32\u0e17\u0e35 (\u0e22\u0e48\u0e32\u0e19 Chunxi Road / Taikoo Li)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=%E8%9F%B9%E6%BB%A1%E6%A5%BC+Chengdu+IFS", category: "Food", notes: "\u0e25\u0e07\u0e08\u0e32\u0e01\u0e16\u0e48\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e2b\u0e21\u0e35\u0e41\u0e1e\u0e19\u0e14\u0e49\u0e32 IFS \u0e41\u0e27\u0e30\u0e01\u0e34\u0e19\u0e1a\u0e30\u0e2b\u0e21\u0e35\u0e48\u0e21\u0e31\u0e19\u0e1b\u0e39\u0e40\u0e02\u0e49\u0e21\u0e02\u0e49\u0e19\u0e15\u0e2d\u0e19\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07\u0e15\u0e23\u0e07\u0e01\u0e48\u0e2d\u0e19\u0e04\u0e34\u0e27\u0e22\u0e32\u0e27", imageUrl: "https:/\x2fp1.ssl.qhimgs1.com/t04cd95f083b067bba1.jpg | https:/\x2fp5.ssl.qhimgs1.com/t01a05d3f3183f96215.jpg | https:/\x2fp0.ssl.qhimgs1.com/t0442c1bb1550c7baa4.jpg", done: false },
+        { rowIndex: 6, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "13:15", title: "Taikoo Li (\u0e44\u0e17\u0e48\u0e01\u0e39\u0e4b\u0e2b\u0e25\u0e35\u0e48 \x26 \u0e27\u0e31\u0e14\u0e15\u0e49\u0e32\u0e09\u0e37\u0e2d)", chineseName: "\u6210\u90fd\u8fdc\u6d0b\u592a\u53e4\u91cc", transport: "\u0e40\u0e14\u0e34\u0e19\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e08\u0e32\u0e01\u0e23\u0e49\u0e32\u0e19\u0e1a\u0e30\u0e2b\u0e21\u0e35\u0e48\u0e21\u0e31\u0e19\u0e1b\u0e39/IFS \u0e02\u0e49\u0e32\u0e21\u0e1d\u0e31\u0e48\u0e07\u0e21\u0e32\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Sino-Ocean+Taikoo+Li+Chengdu", category: "Sightseeing", notes: "\u0e40\u0e14\u0e34\u0e19\u0e22\u0e48\u0e2d\u0e22\u0e2b\u0e25\u0e31\u0e07\u0e21\u0e37\u0e49\u0e2d\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07 \u0e44\u0e2b\u0e27\u0e49\u0e1e\u0e23\u0e30\u0e27\u0e31\u0e14\u0e15\u0e49\u0e32\u0e09\u0e37\u0e2d (\u5927\u6148\u5bfa) + \u0e14\u0e39\u0e08\u0e2d 3D \u0e21\u0e38\u0e21\u0e16\u0e19\u0e19", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t01e2cad1f3ede02d9e.jpg | https:/\x2fp3.ssl.qhimgs1.com/t01756ef67a12e3ffbd.jpg | https:/\x2fp0.ssl.qhimgs1.com/t0180e7218192183a30.jpg", done: false },
+        { rowIndex: 7, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "14:30", title: "\u2615 \u0e04\u0e32\u0e40\u0e1f\u0e48\u0e1a\u0e48\u0e32\u0e22: \u0e16\u0e19\u0e19\u0e16\u0e31\u0e07\u0e1b\u0e4b\u0e32\u0e40\u0e08\u0e35\u0e22 (Tangba Street)", chineseName: "\u954b\u94af\u8857", transport: "\u0e40\u0e14\u0e34\u0e19\u0e17\u0e30\u0e25\u0e38\u0e1d\u0e31\u0e48\u0e07\u0e15\u0e30\u0e27\u0e31\u0e19\u0e2d\u0e2d\u0e01\u0e02\u0e2d\u0e07 Taikoo Li \u0e41\u0e04\u0e48 ~5 \u0e19\u0e32\u0e17\u0e35", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=%E9%95%8B%E9%92%AF%E8%A1%97+Tangba+Street+Chengdu", category: "Food", notes: "\u0e16\u0e19\u0e19\u0e2a\u0e32\u0e22\u0e04\u0e32\u0e40\u0e1f\u0e48 Specialty \u0e40\u0e1a\u0e40\u0e01\u0e2d\u0e23\u0e35\u0e48 \u0e41\u0e25\u0e30\u0e23\u0e49\u0e32\u0e19\u0e2b\u0e19\u0e31\u0e07\u0e2a\u0e37\u0e2d\u0e2a\u0e38\u0e14\u0e0a\u0e34\u0e04\u0e15\u0e34\u0e14\u0e2b\u0e25\u0e31\u0e07 Taikoo Li", imageUrl: "https:/\x2fp1.ssl.qhimgs1.com/t01e988e0c15ef7350b.jpg | https:/\x2fp0.ssl.qhimgs1.com/t01678c1607421ea6ea.jpg | https:/\x2fp3.ssl.qhimgs1.com/t01afa7acb8ac93e5a3.jpg", done: false },
+        { rowIndex: 8, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "16:00", title: "Tianfu Square (\u0e08\u0e31\u0e15\u0e38\u0e23\u0e31\u0e2a\u0e40\u0e17\u0e35\u0e22\u0e19\u0e1d\u0e39)", chineseName: "\u5929\u5e9c\u5e7f\u573a", transport: "Metro \u0e2a\u0e32\u0e22 2 \u0e25\u0e07 Tianfu Square", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Tianfu+Square+Chengdu", category: "Sightseeing", notes: "\u0e41\u0e25\u0e19\u0e14\u0e4c\u0e21\u0e32\u0e23\u0e4c\u0e01\u0e43\u0e08\u0e01\u0e25\u0e32\u0e07\u0e40\u0e21\u0e37\u0e2d\u0e07 \u0e21\u0e35 Chengdu Museum \u0e40\u0e02\u0e49\u0e32\u0e1f\u0e23\u0e35 (\u0e43\u0e0a\u0e49\u0e1e\u0e32\u0e2a\u0e1b\u0e2d\u0e23\u0e4c\u0e15)", imageUrl: "https:/\x2fp2.ssl.qhimgs1.com/t014fae1b2921b2b64c.jpg | https:/\x2fp3.ssl.qhimgs1.com/t01e9a0974f68b96569.jpg | https:/\x2fp1.ssl.qhimgs1.com/t018ca6378ca825708b.jpg", done: false },
+        { rowIndex: 9, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "18:00", title: "\ud83c\udf62 \u0e21\u0e37\u0e49\u0e2d\u0e40\u0e22\u0e47\u0e19\u0e2a\u0e15\u0e23\u0e35\u0e17\u0e1f\u0e39\u0e49\u0e14: \u0e16\u0e19\u0e19\u0e40\u0e08\u0e35\u0e49\u0e22\u0e19\u0e40\u0e0a\u0e48\u0e2d\u0e25\u0e39\u0e48 (Jianshe Road)", chineseName: "\u5efa\u8bbe\u5df7\u5c0f\u5403\u8857", transport: "Metro \u0e2a\u0e32\u0e22 6 \u0e2a\u0e16\u0e32\u0e19\u0e35 Jianshe North Road \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 C (\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e23\u0e35\u0e22\u0e01 Didi ~15 \u0e19\u0e32\u0e17\u0e35)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Jianshe+Road+Snack+Street+Chengdu", category: "Food", notes: "\u0e22\u0e48\u0e32\u0e19\u0e2a\u0e15\u0e23\u0e35\u0e17\u0e1f\u0e39\u0e49\u0e14\u0e02\u0e27\u0e31\u0e0d\u0e43\u0e08\u0e04\u0e19\u0e17\u0e49\u0e2d\u0e07\u0e16\u0e34\u0e48\u0e19 \u0e23\u0e32\u0e04\u0e32\u0e22\u0e48\u0e2d\u0e21\u0e40\u0e22\u0e32 \u0e04\u0e36\u0e01\u0e04\u0e31\u0e01\u0e2a\u0e38\u0e14\u0e0a\u0e48\u0e27\u0e07 18:00\u201320:00 \u0e19.", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t0171fa095497dc8ede.jpg | https:/\x2fp3.ssl.qhimgs1.com/t013033bf85662caced.jpg | https:/\x2fp0.ssl.qhimgs1.com/t01b7b5e170f0891586.jpg", done: false },
+        { rowIndex: 10, date: "2027-01-23", dateLabel: "23 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "20:30", title: "Anshun Corridor Bridge (\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e2d\u0e31\u0e19\u0e0a\u0e38\u0e19 \u0e22\u0e32\u0e21\u0e04\u0e48\u0e33)", chineseName: "\u5b89\u987a\u5eca\u6865", transport: "Metro \u0e2a\u0e32\u0e22 2 \u0e2a\u0e16\u0e32\u0e19\u0e35 Dongmen Bridge \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 B \u0e2b\u0e48\u0e32\u0e07\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e41\u0e04\u0e48 1.2 \u0e01\u0e21.", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Anshun+Bridge+Chengdu", category: "Sightseeing", notes: "\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e40\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e2a\u0e35\u0e17\u0e2d\u0e07\u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e19\u0e49\u0e33\u0e2a\u0e27\u0e22\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e40\u0e27\u0e25\u0e32 19:30\u201322:00 \u0e19.", imageUrl: "https:/\x2fp2.ssl.qhimgs1.com/t03eb1994ce68132ed2.jpg | https:/\x2fp1.ssl.qhimgs1.com/t03acd39fe1a40becc1.jpg | https:/\x2fp0.ssl.qhimgs1.com/t01520f459f5e821120.jpg", done: false },
+        { rowIndex: 11, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e0a\u0e49\u0e32", time: "07:15", title: "\ud83c\udfc3\u200d\u2642\ufe0f Morning City Run 5.76 km (\u0e40\u0e25\u0e35\u0e22\u0e1a\u0e41\u0e21\u0e48\u0e19\u0e49\u0e33\u0e08\u0e34\u0e19\u0e40\u0e08\u0e35\u0e22\u0e07 \u2013 \u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e2d\u0e31\u0e19\u0e0a\u0e38\u0e19 \u2013 Tangba St)", chineseName: "\u9526\u6c5f\u7eff\u9053 \u2794 \u5b89\u987a\u5eca\u6865 \u2794 \u5408\u6c5f\u4ead \u2794 \u954b\u94af\u8857 \u2794 \u6625\u7199\u8def (\u5e38\u8bc6\u5496\u5561)", transport: "Start/Finish \u0e2b\u0e19\u0e49\u0e32 \u0e23\u0e23. (0\u20131.5 \u0e01\u0e21. Shudu Blvd/Dongan S Rd \u2794 1.5\u20133.0 \u0e01\u0e21. \u0e40\u0e25\u0e35\u0e22\u0e1a\u0e19\u0e49\u0e33 \u6c34\u4e95\u574a \x26 \u0e02\u0e49\u0e32\u0e21\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e2d\u0e31\u0e19\u0e0a\u0e38\u0e19 \u2794 3.0\u20133.9 \u0e01\u0e21. \u0e28\u0e32\u0e25\u0e32\u0e40\u0e2b\u0e2d\u0e40\u0e08\u0e35\u0e22\u0e07 \u2794 3.9\u20134.6 \u0e01\u0e21. Tangba St \u2794 4.6\u20135.76 \u0e01\u0e21. Chunxi Rd)", mapUrl: "https:/\x2fwww.google.com/maps/dir/?api=1\x26origin=Crowne+Plaza+Chengdu+City+Center\x26destination=Crowne+Plaza+Chengdu+City+Center\x26waypoints=Dongmen+Pier+Chengdu%7CAnshun+Bridge+Chengdu%7CHejiang+Pavilion+Chengdu%7CTangba+Street+Chengdu%7CChunxi+Road+Chengdu\x26travelmode=walking", category: "Sightseeing", notes: "\u2615 \u0e08\u0e38\u0e14\u0e41\u0e27\u0e30\u0e01\u0e32\u0e41\u0e1f\u0e40\u0e0a\u0e49\u0e32: Common Sense Coffee (\u5e38\u8bc6\u5496\u5561 \u534e\u5174\u4e1c\u88574\u53f7 \u0e40\u0e1b\u0e34\u0e14 07:30 \u0e2b\u0e48\u0e32\u0e07\u0e40\u0e2a\u0e49\u0e19\u0e0a\u0e31\u0e22 150 \u0e21.) \u0e2b\u0e23\u0e37\u0e2d Let's Grind (\u954b\u94af\u885739\u53f7 \u0e40\u0e1b\u0e34\u0e14 08:30 \u0e0a\u0e48\u0e27\u0e07 \u0e01\u0e21. 4.3) | \u0e2d\u0e32\u0e01\u0e32\u0e28\u0e40\u0e0a\u0e49\u0e32 ~5\u20138\u00b0C \u0e41\u0e2a\u0e07\u0e40\u0e0a\u0e49\u0e32 ~07:30\u201308:00 \u0e19.", imageUrl: "./morning_run_24jan_5.76km.jpg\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 | https:/\x2fp2.ssl.qhimgs1.com/t03eb1994ce68132ed2.jpg | https:/\x2fp1.ssl.qhimgs1.com/t01e988e0c15ef7350b.jpg", done: false },
+        { rowIndex: 12, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e0a\u0e49\u0e32", time: "09:00", title: "\u0e15\u0e25\u0e32\u0e14\u0e0b\u0e39\u0e42\u0e1e Supo Agricultural Market", chineseName: "\u82cf\u5761\u519c\u8d38\u5e02\u573a", transport: "Metro \u0e2a\u0e32\u0e22 4 \u0e25\u0e07 Qingjiang West Rd \u0e41\u0e25\u0e49\u0e27\u0e15\u0e48\u0e2d Didi 5 \u0e19\u0e32\u0e17\u0e35", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=%E8%8B%8F%E5%9D%A1%E5%86%9C%E8%B4%B8%E5%B8%82%E5%9C%BA+Chengdu", category: "Food", notes: "\u0e15\u0e25\u0e32\u0e14\u0e40\u0e0a\u0e49\u0e32\u0e42\u0e25\u0e04\u0e2d\u0e25\u0e41\u0e17\u0e49\u0e46 \u0e02\u0e2d\u0e07\u0e01\u0e34\u0e19\u0e1e\u0e37\u0e49\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e41\u0e25\u0e30\u0e2a\u0e15\u0e23\u0e2d\u0e27\u0e4c\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e23\u0e35\u0e2b\u0e19\u0e49\u0e32\u0e2b\u0e19\u0e32\u0e27\u0e16\u0e39\u0e01\u0e21\u0e32\u0e01", imageUrl: "https:/\x2fp5.ssl.qhimgs1.com/t04e403ed8e416522ff.jpg | https:/\x2fp0.ssl.qhimgs1.com/t012f6c303c93fc8cc6.png | https:/\x2fp3.ssl.qhimgs1.com/t01f32716d49a35dd53.jpg", done: false },
+        { rowIndex: 13, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e0a\u0e49\u0e32", time: "10:30", title: "\u0e16\u0e19\u0e19\u0e04\u0e27\u0e32\u0e19\u0e08\u0e4b\u0e32\u0e22 (Kuanzhai Alley)", chineseName: "\u5bbd\u7a84\u5df7\u5b50", transport: "Metro \u0e2a\u0e32\u0e22 4 \u0e2a\u0e16\u0e32\u0e19\u0e35 Kuanzhai Alley \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 B", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Kuanzhai+Alley+Chengdu", category: "Sightseeing", notes: "\u0e40\u0e14\u0e34\u0e19\u0e15\u0e23\u0e2d\u0e01\u0e01\u0e27\u0e49\u0e32\u0e07-\u0e41\u0e04\u0e1a\u0e42\u0e1a\u0e23\u0e32\u0e13 \u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e40\u0e14\u0e34\u0e19\u0e44\u0e1b\u0e16\u0e19\u0e19\u0e02\u0e38\u0e22\u0e0b\u0e34\u0e07\u0e42\u0e2b\u0e25\u0e27\u0e02\u0e49\u0e32\u0e07\u0e46 \u0e01\u0e34\u0e19\u0e21\u0e37\u0e49\u0e2d\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", imageUrl: "https:/\x2fp5.ssl.qhimgs1.com/t0174ba0252b8b0e0bf.jpg | https:/\x2fp3.ssl.qhimgs1.com/t013551670830271a13.jpg | https:/\x2fp3.ssl.qhimgs1.com/t015df767b6ec2cd363.jpg", done: false },
+        { rowIndex: 13, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "12:00", title: "\ud83c\udf36\ufe0f \u0e21\u0e37\u0e49\u0e2d\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07: Maojiao Huola \u0e40\u0e2a\u0e35\u0e22\u0e1a\u0e44\u0e21\u0e49\u0e2b\u0e21\u0e49\u0e2d\u0e44\u0e1f\u0e2b\u0e21\u0e32\u0e25\u0e48\u0e32 (\u0e2a\u0e32\u0e02\u0e32\u0e02\u0e38\u0e22\u0e0b\u0e34\u0e07\u0e42\u0e2b\u0e25\u0e27)", chineseName: "\u5192\u6912\u706b\u8fa3(\u594e\u661f\u697c\u5e97)", transport: "\u0e40\u0e25\u0e02\u0e17\u0e35\u0e48 33 \u0e16\u0e19\u0e19\u0e02\u0e38\u0e22\u0e0b\u0e34\u0e07\u0e42\u0e2b\u0e25\u0e27 \u0e40\u0e14\u0e34\u0e19\u0e08\u0e32\u0e01\u0e0b\u0e2d\u0e22\u0e04\u0e27\u0e32\u0e19\u0e08\u0e4b\u0e32\u0e22\u0e41\u0e04\u0e48 ~5 \u0e19\u0e32\u0e17\u0e35", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=%E5%86%92%E6%A4%92%E7%81%AB%E8%BE%A3+%E5%A5%8E%E6%98%9F%E6%A5%BC+Chengdu", category: "Food", notes: "\u0e23\u0e49\u0e32\u0e19\u0e40\u0e2a\u0e35\u0e22\u0e1a\u0e44\u0e21\u0e49\u0e2b\u0e21\u0e32\u0e25\u0e48\u0e32\u0e15\u0e31\u0e27\u0e15\u0e36\u0e07\u0e41\u0e2b\u0e48\u0e07\u0e02\u0e38\u0e22\u0e0b\u0e34\u0e07\u0e42\u0e2b\u0e25\u0e27 \u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07\u0e15\u0e23\u0e07\u0e04\u0e34\u0e27\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e19", imageUrl: "https:/\x2fp2.ssl.qhimgs1.com/t049f2d6126e8ed7f22.jpg", done: false },
+        { rowIndex: 14, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "13:45", title: "People's Park (\u0e2a\u0e27\u0e19\u0e1b\u0e23\u0e30\u0e0a\u0e32\u0e0a\u0e19 \x26 \u0e42\u0e23\u0e07\u0e19\u0e49\u0e33\u0e0a\u0e32\u0e40\u0e2b\u0e2d\u0e2b\u0e21\u0e34\u0e07)", chineseName: "\u4eba\u6c11\u516c\u56ed (\u9e64\u9e23\u8336\u793e)", transport: "Metro \u0e2a\u0e32\u0e22 2 \u0e2a\u0e16\u0e32\u0e19\u0e35 People's Park \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 B", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=People%27s+Park+Chengdu", category: "Sightseeing", notes: "\u0e08\u0e34\u0e1a\u0e0a\u0e32\u0e16\u0e49\u0e27\u0e22\u0e1d\u0e32\u0e1b\u0e34\u0e14\u0e25\u0e49\u0e32\u0e07\u0e1b\u0e32\u0e01\u0e2b\u0e25\u0e31\u0e07\u0e01\u0e34\u0e19\u0e2b\u0e21\u0e32\u0e25\u0e48\u0e32 + \u0e41\u0e04\u0e30\u0e2b\u0e39\u0e2a\u0e44\u0e15\u0e25\u0e4c\u0e40\u0e2a\u0e09\u0e27\u0e19", imageUrl: "https:/\x2fp1.ssl.qhimgs1.com/t0468d9c50fe00d2341.jpg | https:/\x2fp0.ssl.qhimgs1.com/t014c21c436efd34780.jpg | https:/\x2fp3.ssl.qhimgs1.com/t043929892a8e7dccc3.jpg", done: false },
+        { rowIndex: 15, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "15:45", title: "\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e22\u0e39\u0e2b\u0e25\u0e34\u0e19 Yulin Comprehensive Market", chineseName: "\u7389\u6797\u7efc\u5408\u5e02\u573a", transport: "Metro \u0e2a\u0e32\u0e22 8 \u0e2a\u0e16\u0e32\u0e19\u0e35 Fangcao Street \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 D", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=%E7%8E%89%E6%9E%97%E7%BB%BC%E5%90%88%E5%B8%82%E5%9C%BA+Chengdu", category: "Food", notes: "\u0e40\u0e14\u0e34\u0e19\u0e0a\u0e34\u0e21\u0e02\u0e2d\u0e07\u0e01\u0e34\u0e19\u0e43\u0e19\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e22\u0e39\u0e2b\u0e25\u0e34\u0e19\u0e41\u0e25\u0e30\u0e22\u0e48\u0e32\u0e19\u0e40\u0e01\u0e48\u0e32\u0e2a\u0e38\u0e14\u0e2e\u0e34\u0e1b", imageUrl: "https:/\x2fp5.ssl.qhimgs1.com/t014899e22ee85ac1bf.jpg | https:/\x2fp2.ssl.qhimgs1.com/t047881c97cdfd9f4b8.jpg | https:/\x2fp2.ssl.qhimgs1.com/t01887ce144036e6f78.jpg", done: false },
+        { rowIndex: 16, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "17:00", title: "\ud83e\udd5e \u0e02\u0e2d\u0e07\u0e27\u0e48\u0e32\u0e07\u0e22\u0e48\u0e32\u0e19\u0e2b\u0e22\u0e39\u0e2b\u0e25\u0e34\u0e19: \u0e02\u0e19\u0e21\u0e41\u0e1e\u0e19\u0e40\u0e04\u0e49\u0e01\u0e44\u0e02\u0e48 \u0e15\u0e49\u0e32\u0e19\u0e2b\u0e07\u0e40\u0e01\u0e32 (Danhonggao)", chineseName: "\u9648\u8bb0\u7237\u7237\u5a46\u5a46\u86cb\u70d8\u7cd5 (\u7389\u6797\u5e97)", transport: "\u0e0b\u0e2d\u0e22 Yulin East Rd 9 \u0e40\u0e14\u0e34\u0e19\u0e15\u0e48\u0e2d\u0e08\u0e32\u0e01\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e22\u0e39\u0e2b\u0e25\u0e34\u0e19\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=%E9%99%88%E8%AE%B0%E7%88%B7%E7%88%B7%E5%A9%86%E5%A9%86%E8%9B%8B%E7%83%98%E7%B3%95+Chengdu", category: "Food", notes: "\u0e02\u0e19\u0e21\u0e15\u0e49\u0e32\u0e19\u0e2b\u0e07\u0e40\u0e01\u0e32\u0e40\u0e08\u0e49\u0e32\u0e04\u0e38\u0e13\u0e1b\u0e39\u0e48\u0e04\u0e38\u0e13\u0e22\u0e48\u0e32\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e15\u0e33\u0e19\u0e32\u0e19\u0e41\u0e2b\u0e48\u0e07\u0e2b\u0e22\u0e39\u0e2b\u0e25\u0e34\u0e19 \u0e40\u0e1b\u0e34\u0e14 14:00\u201319:00", imageUrl: "https:/\x2fp3.ssl.qhimgs1.com/t03738943b3beacdb49.jpg | https:/\x2fp2.ssl.qhimgs1.com/t035da93f0bb26e7d12.jpg | https:/\x2fp2.ssl.qhimgs1.com/t0352eb281cc4ff78bc.jpg", done: false },
+        { rowIndex: 14, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "18:45", title: "\u0e15\u0e36\u0e01\u0e41\u0e1d\u0e14\u0e40\u0e09\u0e34\u0e07\u0e15\u0e39 (Chengdu Twin Towers)", chineseName: "\u6210\u90fd\u5929\u5e9c\u53cc\u5854 / \u4ea4\u5b50\u4e4b\u73af", transport: "Metro \u0e2a\u0e32\u0e22 1 \u0e2a\u0e16\u0e32\u0e19\u0e35 Financial City \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 B \u0e2b\u0e23\u0e37\u0e2d C", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Tianfu+International+Financial+Center+Twin+Towers+Chengdu", category: "Sightseeing", notes: "\u0e08\u0e38\u0e14\u0e16\u0e48\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e27\u0e07\u0e41\u0e2b\u0e27\u0e19\u0e2a\u0e35\u0e41\u0e14\u0e07 Jiaozi Ring (\u0e40\u0e1b\u0e34\u0e14\u0e44\u0e1f 19:00\u201322:00 \u0e19.)", imageUrl: "https:/\x2fp3.ssl.qhimgs1.com/t013fb107bb8cb5a0dd.jpg | https:/\x2fp2.ssl.qhimgs1.com/t019a4597909c304aa8.jpg | https:/\x2fp3.ssl.qhimgs1.com/t04a391f8c0b9a58999.jpg", done: false },
+        { rowIndex: 15, date: "2027-01-24", dateLabel: "24 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "20:15", title: "\u0e15\u0e36\u0e01\u0e44\u0e21\u0e49\u0e44\u0e1c\u0e48 (Chengdu SKP)", chineseName: "\u6210\u90fdSKP \u751f\u673a\u4e4b\u5854", transport: "Metro \u0e2a\u0e32\u0e22 18 \u0e2a\u0e16\u0e32\u0e19\u0e35 Jincheng Plaza East \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 A", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Chengdu+SKP", category: "Sightseeing", notes: "\u0e16\u0e48\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e40\u0e2a\u0e32\u0e19\u0e49\u0e33\u0e1e\u0e38\u0e44\u0e21\u0e49\u0e44\u0e1c\u0e48\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e2a\u0e35 \u0e41\u0e25\u0e49\u0e27\u0e19\u0e31\u0e48\u0e07\u0e2a\u0e32\u0e22 1/18 \u0e01\u0e25\u0e31\u0e1a Chunxi Rd", imageUrl: "https:/\x2fp1.ssl.qhimgs1.com/t049c2ca7a44578a371.jpg | https:/\x2fp3.ssl.qhimgs1.com/t04ecf705836c2ca67d.jpg | https:/\x2fp0.ssl.qhimgs1.com/t04db1cc7a9cb3fe050.jpg", done: false },
+        { rowIndex: 16, date: "2027-01-25", dateLabel: "25 Jan", zone: "Xiling", period: "\u0e40\u0e0a\u0e49\u0e32", time: "07:30", title: "Check Out \u0e1d\u0e32\u0e01\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e43\u0e1a\u0e43\u0e2b\u0e0d\u0e48 \x26 \u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e44\u0e1b Xiling", chineseName: "\u897f\u5cad\u96ea\u5c71\u666f\u533a\u6e38\u5ba2\u4e2d\u5fc3", transport: "\u0e40\u0e2b\u0e21\u0e32 Didi 6 \u0e17\u0e35\u0e48\u0e19\u0e31\u0e48\u0e07\u0e08\u0e32\u0e01 \u0e23\u0e23. (~2 \u0e0a\u0e21.) \u0e2b\u0e23\u0e37\u0e2d\u0e1a\u0e31\u0e2a\u0e08\u0e32\u0e01 Chadianzi", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Xiling+Snow+Mountain+Ski+Resort", category: "Transport", notes: "\u0e1e\u0e01\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e40\u0e1b\u0e49\u0e40\u0e2a\u0e37\u0e49\u0e2d\u0e1c\u0e49\u0e32 1 \u0e04\u0e37\u0e19\u0e02\u0e36\u0e49\u0e19\u0e01\u0e23\u0e30\u0e40\u0e0a\u0e49\u0e32\u0e0a\u0e48\u0e27\u0e07\u0e41\u0e23\u0e01 (\u9e33\u9e2f\u6c60\u7d22\u9053)", imageUrl: "https:/\x2fp2.ssl.qhimgs1.com/t0105073eaba4ddcbec.jpg | https:/\x2fp0.ssl.qhimgs1.com/t0456fe5d1f377c21f0.jpg | https:/\x2fp0.ssl.qhimgs1.com/t01b2acba96f36364e6.png", done: false },
+        { rowIndex: 17, date: "2027-01-25", dateLabel: "25 Jan", zone: "Xiling", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "13:00", title: "Snowboard @ Xiling Snow Mountain", chineseName: "\u897f\u5cad\u96ea\u5c71\u6ed1\u96ea\u573a", transport: "\u0e42\u0e0b\u0e19\u0e25\u0e32\u0e19\u0e2a\u0e01\u0e35\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2b\u0e34\u0e21\u0e30\u0e0b\u0e35\u0e2b\u0e25\u0e34\u0e07", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Xiling+Snow+Mountain+Ski+Resort", category: "Snow", notes: "\u0e40\u0e0a\u0e48\u0e32\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e2a\u0e42\u0e19\u0e27\u0e4c\u0e1a\u0e2d\u0e23\u0e4c\u0e14\u0e41\u0e25\u0e30\u0e2a\u0e19\u0e38\u0e01\u0e01\u0e31\u0e1a\u0e25\u0e32\u0e19\u0e2b\u0e34\u0e21\u0e30\u0e0a\u0e48\u0e27\u0e07\u0e1a\u0e48\u0e32\u0e22", imageUrl: "https:/\x2fp2.ssl.qhimgs1.com/t016e4acd4ec9a823dc.jpg | https:/\x2fp1.ssl.qhimgs1.com/t0156c2d729e0701ad7.jpg | https:/\x2fp0.ssl.qhimgs1.com/t013776112e1025ee24.jpg", done: false },
+        { rowIndex: 18, date: "2027-01-26", dateLabel: "26 Jan", zone: "Xiling", period: "\u0e40\u0e0a\u0e49\u0e32", time: "08:30", title: "Snowboard \u0e23\u0e2d\u0e1a\u0e40\u0e0a\u0e49\u0e32 \x26 \u0e0a\u0e21\u0e27\u0e34\u0e27\u0e22\u0e2d\u0e14\u0e40\u0e02\u0e32 Riyueping", chineseName: "\u897f\u5cad\u96ea\u5c71\u6ed1\u96ea\u573a / \u65e5\u6708\u576a", transport: "\u0e01\u0e23\u0e30\u0e40\u0e0a\u0e49\u0e32\u0e0a\u0e48\u0e27\u0e07\u0e17\u0e35\u0e48 2 \u0e2a\u0e39\u0e48\u0e08\u0e38\u0e14\u0e0a\u0e21\u0e27\u0e34\u0e27\u0e17\u0e30\u0e40\u0e25\u0e2b\u0e21\u0e2d\u0e01 Riyueping (3,250 \u0e21.)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Xiling+Snow+Mountain+Ski+Resort", category: "Snow", notes: "\u0e2b\u0e34\u0e21\u0e30\u0e1f\u0e39\u0e2a\u0e27\u0e22 \u0e41\u0e25\u0e30\u0e27\u0e34\u0e27\u0e1b\u0e48\u0e32\u0e2a\u0e19\u0e2b\u0e34\u0e21\u0e30\u0e0a\u0e48\u0e27\u0e07\u0e40\u0e0a\u0e49\u0e32\u0e2d\u0e25\u0e31\u0e07\u0e01\u0e32\u0e23\u0e21\u0e32\u0e01", imageUrl: "https:/\x2fp5.ssl.qhimgs1.com/t018800c3b1341f0d65.jpg | https:/\x2fp0.ssl.qhimgs1.com/t010b474af85d374286.jpg | https:/\x2fp1.ssl.qhimgs1.com/t0452b732d564b9690b.jpg", done: false },
+        { rowIndex: 19, date: "2027-01-26", dateLabel: "26 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "13:30", title: "\u0e01\u0e25\u0e31\u0e1a\u0e40\u0e02\u0e49\u0e32\u0e40\u0e21\u0e37\u0e2d\u0e07 Chengdu \x26 Check In \u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e40\u0e14\u0e34\u0e21", chineseName: "\u7155\u749e\u00b7\u9690\u9038\u6587\u5316\u9152\u5e97(\u6210\u90fd\u6625\u7199\u8def\u592a\u53e4\u91cc\u5e97)", transport: "\u0e19\u0e31\u0e48\u0e07\u0e23\u0e16\u0e01\u0e25\u0e31\u0e1a\u0e40\u0e02\u0e49\u0e32\u0e22\u0e48\u0e32\u0e19 Chunxi Road (~2 \u0e0a\u0e21.)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Chunxi+Road+Chengdu", category: "Hotel", notes: "\u0e23\u0e31\u0e1a\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e43\u0e1a\u0e43\u0e2b\u0e0d\u0e48\u0e17\u0e35\u0e48\u0e1d\u0e32\u0e01\u0e44\u0e27\u0e49 \u0e1e\u0e31\u0e01\u0e02\u0e32\u0e41\u0e25\u0e30\u0e2d\u0e32\u0e1a\u0e19\u0e49\u0e33\u0e2d\u0e38\u0e48\u0e19", imageUrl: "https:/\x2fp1.ssl.qhimgs1.com/t0477a6607b4844e4d7.jpg | https:/\x2fp0.ssl.qhimgs1.com/t043096a17ce4b3609a.jpg | https:/\x2fp2.ssl.qhimgs1.com/t041528e72b6a9956d2.jpg", done: false },
+        { rowIndex: 20, date: "2027-01-26", dateLabel: "26 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "18:00", title: "\u0e17\u0e48\u0e32\u0e40\u0e23\u0e37\u0e2d\u0e15\u0e07\u0e40\u0e2b\u0e21\u0e34\u0e19 \x26 \u0e25\u0e48\u0e2d\u0e07\u0e40\u0e23\u0e37\u0e2d\u0e41\u0e21\u0e48\u0e19\u0e49\u0e33\u0e08\u0e34\u0e19\u0e40\u0e08\u0e35\u0e22\u0e07\u0e22\u0e32\u0e21\u0e04\u0e48\u0e33 (Dongmen Pier)", chineseName: "\u4e1c\u95e8\u7801\u5934 (\u591c\u6e38\u9526\u6c5f)", transport: "\u0e40\u0e14\u0e34\u0e19\u0e08\u0e32\u0e01\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21/Taikoo Li \u0e25\u0e07\u0e21\u0e32\u0e41\u0e04\u0e48 ~600 \u0e40\u0e21\u0e15\u0e23", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Dongmen+Pier+Chengdu", category: "Sightseeing", notes: "\u0e42\u0e04\u0e21\u0e44\u0e1f\u0e08\u0e35\u0e19\u0e42\u0e1a\u0e23\u0e32\u0e13\u0e23\u0e34\u0e21\u0e19\u0e49\u0e33\u0e2a\u0e27\u0e22\u0e2d\u0e25\u0e31\u0e07\u0e01\u0e32\u0e23 \u0e40\u0e14\u0e34\u0e19\u0e0a\u0e34\u0e25\u0e01\u0e48\u0e2d\u0e19\u0e44\u0e1b\u0e01\u0e34\u0e19\u0e2b\u0e21\u0e49\u0e2d\u0e44\u0e1f", imageUrl: "https:/\x2fp3.ssl.qhimgs1.com/t0413afce140a098ce3.jpg | https:/\x2fp5.ssl.qhimgs1.com/t01d2bb7b851f255acf.jpg | https:/\x2fp2.ssl.qhimgs1.com/t01d43d60b0216ddedc.jpg", done: false },
+        { rowIndex: 21, date: "2027-01-26", dateLabel: "26 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "19:45", title: "\ud83c\udf72 \u0e21\u0e37\u0e49\u0e2d\u0e04\u0e48\u0e33\u0e2b\u0e21\u0e49\u0e2d\u0e44\u0e1f: Shoo Loong Kan (\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e27\u0e2b\u0e25\u0e07\u0e02\u0e48\u0e32\u0e19 \u0e2a\u0e32\u0e02\u0e32\u0e0a\u0e38\u0e19\u0e0b\u0e35-\u0e44\u0e17\u0e48\u0e01\u0e39\u0e4b\u0e2b\u0e25\u0e35\u0e48)", chineseName: "\u5c0f\u9f99\u574e\u8001\u706b\u9505(\u6625\u7199\u6982\u5ff5\u5e97)", transport: "\u0e40\u0e14\u0e34\u0e19\u0e08\u0e32\u0e01\u0e17\u0e48\u0e32\u0e40\u0e23\u0e37\u0e2d\u0e15\u0e07\u0e40\u0e2b\u0e21\u0e34\u0e19\u0e02\u0e36\u0e49\u0e19\u0e21\u0e32\u0e17\u0e32\u0e07 Taikoo Li \u0e41\u0e04\u0e48 ~5 \u0e19\u0e32\u0e17\u0e35", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Shoo+Loong+Kan+Hotpot+Chunxi+Road+Chengdu", category: "Food", notes: "\u0e09\u0e25\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e25\u0e07\u0e08\u0e32\u0e01\u0e40\u0e02\u0e32\u0e2a\u0e01\u0e35\u0e14\u0e49\u0e27\u0e22\u0e2b\u0e21\u0e49\u0e2d\u0e44\u0e1f\u0e2b\u0e21\u0e32\u0e25\u0e48\u0e32\u0e23\u0e49\u0e2d\u0e19\u0e46 \u0e04\u0e25\u0e32\u0e22\u0e2b\u0e19\u0e32\u0e27! \u0e40\u0e1b\u0e34\u0e14\u0e16\u0e36\u0e07\u0e15\u0e35 2 \u0e40\u0e14\u0e34\u0e19\u0e01\u0e25\u0e31\u0e1a \u0e23\u0e23. \u0e44\u0e14\u0e49\u0e40\u0e25\u0e22", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t01ac5183432520e4e0.jpg | https:/\x2fp1.ssl.qhimgs1.com/t0136a5d7837b490c51.jpg | https:/\x2fp3.ssl.qhimgs1.com/t01602a1ce5b0cb5ae9.jpg", done: false },
+        { rowIndex: 23, date: "2027-01-27", dateLabel: "27 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "11:30", title: "\u0e27\u0e31\u0e14\u0e40\u0e2b\u0e27\u0e34\u0e19\u0e0b\u0e39 \x26 \u0e16\u0e19\u0e19\u0e02\u0e2d\u0e07\u0e01\u0e34\u0e19\u0e42\u0e25\u0e04\u0e2d\u0e25 (Wenshu Monastery)", chineseName: "\u6587\u6b8a\u9662 / \u5bab\u5ef7\u7cd5\u70b9\u94fa", transport: "Metro \u0e2a\u0e32\u0e22 1 \u0e2a\u0e16\u0e32\u0e19\u0e35 Wenshu Monastery \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 K", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Wenshu+Monastery+Chengdu", category: "Food", notes: "\u0e0a\u0e34\u0e21\u0e1a\u0e30\u0e2b\u0e21\u0e35\u0e48\u0e2b\u0e27\u0e32\u0e19-\u0e40\u0e01\u0e35\u0e4a\u0e22\u0e27\u0e19\u0e49\u0e33\u0e21\u0e31\u0e19\u0e1e\u0e23\u0e34\u0e01\u0e2b\u0e19\u0e49\u0e32\u0e27\u0e31\u0e14 \u0e0b\u0e37\u0e49\u0e2d\u0e02\u0e19\u0e21\u0e40\u0e1b\u0e35\u0e4a\u0e22\u0e30\u0e01\u0e07\u0e16\u0e34\u0e07 (\u5bab\u5ef7\u7cd5\u70b9\u94fa)", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t01300c2ca2976d91c6.jpg | https:/\x2fp2.ssl.qhimgs1.com/t0418d97df9e8dae6d2.jpg | https:/\x2fp0.ssl.qhimgs1.com/t044771f4aeaffd0aae.jpg", done: false },
+        { rowIndex: 24, date: "2027-01-27", dateLabel: "27 Jan", zone: "Chengdu", period: "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", time: "14:00", title: "Wuhou Shrine (\u0e28\u0e32\u0e25\u0e40\u0e08\u0e49\u0e32\u0e2d\u0e39\u0e48\u0e42\u0e2b\u0e27 \u0e2a\u0e32\u0e21\u0e01\u0e4a\u0e01)", chineseName: "\u6b66\u4faf\u7960", transport: "Metro \u0e2a\u0e32\u0e22 3 \u0e25\u0e07 Gaoshengqiao \u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01 D \u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e32\u0e22 10 \u0e25\u0e07 Wuhou Shrine", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Wuhou+Shrine+Chengdu", category: "Sightseeing", notes: "\u0e16\u0e48\u0e32\u0e22\u0e23\u0e39\u0e1b\u0e21\u0e38\u0e21\u0e44\u0e2e\u0e44\u0e25\u0e15\u0e4c\u0e01\u0e33\u0e41\u0e1e\u0e07\u0e41\u0e14\u0e07\u0e1b\u0e48\u0e32\u0e44\u0e1c\u0e48 (\u7ea2\u5899\u7af9\u5f71)", imageUrl: "https:/\x2fp1.ssl.qhimgs1.com/t019b6dd21f2606f527.jpg | https:/\x2fp1.ssl.qhimgs1.com/t0117708098f5362361.jpg | https:/\x2fp0.ssl.qhimgs1.com/t0118bf6a9cb499e770.jpg", done: false },
+        { rowIndex: 25, date: "2027-01-27", dateLabel: "27 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "15:45", title: "Jinli Ancient Street (\u0e16\u0e19\u0e19\u0e42\u0e1a\u0e23\u0e32\u0e13\u0e08\u0e34\u0e19\u0e2b\u0e25\u0e35\u0e48)", chineseName: "\u9526\u91cc\u53e4\u8857", transport: "\u0e40\u0e14\u0e34\u0e19\u0e17\u0e30\u0e25\u0e38\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e08\u0e32\u0e01\u0e28\u0e32\u0e25\u0e40\u0e08\u0e49\u0e32\u0e2d\u0e39\u0e48\u0e42\u0e2b\u0e27\u0e44\u0e14\u0e49\u0e17\u0e31\u0e19\u0e17\u0e35", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Jinli+Ancient+Street+Chengdu", category: "Food", notes: "\u0e0a\u0e34\u0e21\u0e02\u0e2d\u0e07\u0e27\u0e48\u0e32\u0e07\u0e40\u0e2a\u0e09\u0e27\u0e19\u0e41\u0e25\u0e30\u0e0b\u0e37\u0e49\u0e2d\u0e02\u0e2d\u0e07\u0e1d\u0e32\u0e01", imageUrl: "https:/\x2fp5.ssl.qhimgs1.com/t0115011a8f976862cf.jpg | https:/\x2fp2.ssl.qhimgs1.com/t0453607d1def30e23c.jpg | https:/\x2fp3.ssl.qhimgs1.com/t04de82405fd82da703.gif", done: false },
+        { rowIndex: 26, date: "2027-01-27", dateLabel: "27 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "17:30", title: "\u0e0a\u0e49\u0e2d\u0e1b\u0e1b\u0e34\u0e49\u0e07\u0e2a\u0e15\u0e23\u0e35\u0e17\u0e41\u0e1f\u0e0a\u0e31\u0e48\u0e19 \x26 \u0e2d\u0e32\u0e23\u0e4c\u0e15\u0e17\u0e2d\u0e22 COSMO / Tianfu Red", chineseName: "COSMO\u6210\u90fd / \u5929\u5e9c\u7ea2\u8d2d\u7269\u4e2d\u5fc3", transport: "Metro \u0e2a\u0e32\u0e22 3 \u0e01\u0e25\u0e31\u0e1a\u0e42\u0e0b\u0e19\u0e43\u0e08\u0e01\u0e25\u0e32\u0e07\u0e40\u0e21\u0e37\u0e2d\u0e07 (\u0e43\u0e01\u0e25\u0e49 Tianfu Square / Chunxi Rd)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=COSMO+Chengdu", category: "Shopping", notes: "\u0e41\u0e27\u0e30\u0e0a\u0e49\u0e2d\u0e1b Pop Mart \x26 \u0e41\u0e1a\u0e23\u0e19\u0e14\u0e4c\u0e08\u0e35\u0e19 (\u0e41\u0e19\u0e30\u0e19\u0e33\u0e41\u0e27\u0e30\u0e01\u0e14\u0e1a\u0e31\u0e15\u0e23\u0e04\u0e34\u0e27\u0e23\u0e49\u0e32\u0e19 Tao De \u0e44\u0e27\u0e49\u0e01\u0e48\u0e2d\u0e19\u0e15\u0e2d\u0e19 ~18:30)", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t047727771f2a98a946.jpg | https:/\x2fp0.ssl.qhimgs1.com/t04e50becf6cb86eb46.jpg | https:/\x2fp2.ssl.qhimgs1.com/t04c6f5e30552838d82.jpg", done: false },
+        { rowIndex: 27, date: "2027-01-27", dateLabel: "27 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "19:15", title: "\ud83e\udd90 \u0e21\u0e37\u0e49\u0e2d\u0e40\u0e22\u0e47\u0e19\u0e2a\u0e48\u0e07\u0e17\u0e49\u0e32\u0e22: Tao De Claypot \u0e01\u0e38\u0e49\u0e07\u0e2d\u0e1a\u0e27\u0e38\u0e49\u0e19\u0e40\u0e2a\u0e49\u0e19 \x26 \u0e1b\u0e25\u0e32\u0e15\u0e49\u0e21\u0e1c\u0e31\u0e01\u0e01\u0e32\u0e14 (\u0e2a\u0e32\u0e02\u0e32 Chunxi Rd)", chineseName: "\u9676\u5fb7\u7802\u9505(\u6625\u7199\u8def\u5e97)", transport: "\u0e16\u0e19\u0e19 Zongfu Rd \u0e15\u0e23\u0e07\u0e02\u0e49\u0e32\u0e21\u0e2b\u0e49\u0e32\u0e07 Wangfujing (\u0e40\u0e14\u0e34\u0e19\u0e16\u0e36\u0e07 \u0e23\u0e23. \u0e41\u0e25\u0e30 IFS \u0e43\u0e19 5 \u0e19\u0e32\u0e17\u0e35)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=%E9%99%B6%E5%BE%B7%E7%A0%82%E9%94%85+%E6%98%A5%E7%86%99%E8%B7%AF+Chengdu", category: "Food", notes: "\u0e01\u0e38\u0e49\u0e07\u0e2d\u0e1a\u0e27\u0e38\u0e49\u0e19\u0e40\u0e2a\u0e49\u0e19\u0e01\u0e23\u0e30\u0e40\u0e17\u0e35\u0e22\u0e21 + \u0e1b\u0e25\u0e32\u0e15\u0e49\u0e21\u0e1c\u0e31\u0e01\u0e01\u0e32\u0e14\u0e14\u0e2d\u0e07 + \u0e2b\u0e21\u0e49\u0e2d\u0e14\u0e34\u0e19\u0e23\u0e49\u0e2d\u0e19\u0e46 \u0e2a\u0e1a\u0e32\u0e22\u0e17\u0e49\u0e2d\u0e07\u0e01\u0e48\u0e2d\u0e19\u0e02\u0e36\u0e49\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e14\u0e36\u0e01!", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t0171d2e914c60c6456.jpg | https:/\x2fp3.ssl.qhimgs1.com/t01e3dfaa193aeeadf9.jpg | https:/\x2fp0.ssl.qhimgs1.com/t01547e252456731854.jpg", done: false },
+        { rowIndex: 28, date: "2027-01-27", dateLabel: "27 Jan", zone: "Chengdu", period: "\u0e40\u0e22\u0e47\u0e19", time: "22:00", title: "\u0e23\u0e31\u0e1a\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32 \u0e23\u0e23. \x26 \u0e02\u0e36\u0e49\u0e19\u0e23\u0e16\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e36\u0e01 IFS \u0e44\u0e1b\u0e2a\u0e19\u0e32\u0e21\u0e1a\u0e34\u0e19 TFU", chineseName: "\u6210\u90fdIFS\u56fd\u9645\u91d1\u878d\u4e2d\u5fc3 (\u718a\u732b\u5c41\u80a1\u4e0b\u65b9\u673a\u573a\u5927\u5df4\u70b9)", transport: "\u0e01\u0e34\u0e19 Tao De \u0e40\u0e2a\u0e23\u0e47\u0e08\u0e40\u0e14\u0e34\u0e19\u0e23\u0e31\u0e1a\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e17\u0e35\u0e48 \u0e23\u0e23. \u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e02\u0e36\u0e49\u0e19 Airport Bus / Didi \u0e17\u0e35\u0e48 IFS \u0e44\u0e14\u0e49\u0e40\u0e25\u0e22", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Chengdu+IFS", category: "Transport", notes: "\u0e2d\u0e2d\u0e01 22:00 \u0e16\u0e36\u0e07\u0e2a\u0e19\u0e32\u0e21\u0e1a\u0e34\u0e19 TFU ~23:15 \u0e17\u0e31\u0e19\u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19 FD563 \u0e2a\u0e1a\u0e32\u0e22\u0e46", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t018d7e3f0dee53e424.jpg | https:/\x2fp3.ssl.qhimgs1.com/t0480800c4100c50093.jpg | https:/\x2fp5.ssl.qhimgs1.com/t040f779f9f497a337f.jpg", done: false },
+        { rowIndex: 29, date: "2027-01-28", dateLabel: "28 Jan", zone: "Chengdu", period: "\u0e40\u0e0a\u0e49\u0e32", time: "02:50", title: "\u0e1a\u0e34\u0e19\u0e02\u0e32\u0e01\u0e25\u0e31\u0e1a Thai AirAsia FD563 (TFU -\x3e DMK Terminal 1)", chineseName: "\u6210\u90fd\u5929\u5e9c\u56fd\u9645\u673a\u573a T1 -\x3e \u5eca\u66fc\u56fd\u9645\u673a\u573a T1", transport: "\u0e2a\u0e19\u0e32\u0e21\u0e1a\u0e34\u0e19\u0e40\u0e09\u0e34\u0e07\u0e15\u0e39\u0e40\u0e17\u0e35\u0e22\u0e19\u0e1d\u0e39 Terminal 1 (\u0e16\u0e36\u0e07\u0e14\u0e2d\u0e19\u0e40\u0e21\u0e37\u0e2d\u0e07 04:55 \u0e19.)", mapUrl: "https:/\x2fwww.google.com/maps/search/?api=1\x26query=Chengdu+Tianfu+International+Airport", category: "Flight", notes: "Booking Code: PDH6NZ | \u0e1a\u0e34\u0e19\u0e15\u0e23\u0e07 3 \u0e0a\u0e21. 5 \u0e19\u0e32\u0e17\u0e35", imageUrl: "https:/\x2fp0.ssl.qhimgs1.com/t04a1784460eab06b86.jpg | https:/\x2fp5.ssl.qhimgs1.com/t04245a397a14a70c45.jpg | https:/\x2fp1.ssl.qhimgs1.com/t04503f3cfab46c698b.jpg", done: false }
+      ],
+      expenses: [
+        { rowIndex: 2, date: "2026-01-22", item: "Airport Bus / Metro \u0e40\u0e02\u0e49\u0e32\u0e40\u0e21\u0e37\u0e2d\u0e07", category: "Transport", cny: 30, thb: 145.5, payer: "\u0e01\u0e2d\u0e07\u0e01\u0e25\u0e32\u0e07", note: "\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e43\u0e19\u0e0a\u0e35\u0e15 Expenses" }
+      ]
+    };
+
+    var state = loadInitialState();
+    var activeDay = "ALL";
+    var activeTab = "schedule";
+
+    function loadInitialState() {
+      try {
+        var cached = localStorage.getItem(CACHE_KEY);
+        if (cached) return JSON.parse(cached);
+      } catch (e) {}
+      return FALLBACK_DATA;
+    }
+
+    function saveCache(data) {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function setSyncStatus(mode, text) {
+      var dot = document.getElementById("syncDot");
+      var lbl = document.getElementById("syncText");
+      dot.className = "sync-dot" + (mode ? " " + mode : "");
+      lbl.textContent = text;
+    }
+
+    function refreshFromSheet(manual) {
+      if (!IS_GAS) {
+        setSyncStatus("", "\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27 (\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e02\u0e36\u0e49\u0e19 Apps Script \u0e08\u0e30\u0e14\u0e36\u0e07\u0e2a\u0e14\u0e08\u0e32\u0e01 Sheet \u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34)");
+        renderAll();
+        if (manual) showToast("\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19");
+        return;
+      }
+      setSyncStatus("loading", "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e14\u0e36\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14\u0e08\u0e32\u0e01 Google Sheet...");
+      google.script.run
+        .withSuccessHandler(function(data) {
+          state = data;
+          saveCache(data);
+          setSyncStatus("", "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e08\u0e32\u0e01 Sheet: " + (data.updatedAt || "\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14"));
+          renderAll();
+          if (manual) showToast("\u2705 \u0e0b\u0e34\u0e07\u0e01\u0e4c\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14\u0e08\u0e32\u0e01 Google Sheet \u0e41\u0e25\u0e49\u0e27");
+        })
+        .withFailureHandler(function(err) {
+          var msg = (err && err.message) ? err.message : "\u0e42\u0e2b\u0e21\u0e14\u0e2d\u0e2d\u0e1f\u0e44\u0e25\u0e19\u0e4c";
+          setSyncStatus("offline", "\u0e41\u0e2a\u0e14\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07 (" + msg + ")");
+          renderAll();
+          if (manual) showToast("\u26a0\ufe0f \u0e0b\u0e34\u0e07\u0e01\u0e4c\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: " + msg);
+        })
+        .getTripData();
+    }
+
+    function renderAll() {
+      var s = state.settings || {};
+      document.getElementById("tripTitle").textContent = s.tripTitle || "Chengdu \x26 Xiling Trip";
+      document.getElementById("tripSubtitle").textContent = s.subtitle || "";
+
+      var openBtn = document.getElementById("openSheetBtn");
+      if (state.spreadsheetUrl) {
+        openBtn.href = state.spreadsheetUrl;
+        openBtn.style.display = "inline-flex";
+      }
+
+      var totalItems = (state.schedule || []).length;
+      var doneItems = (state.schedule || []).filter(i => i.done).length;
+      document.getElementById("statProgress").textContent = doneItems + " / " + totalItems + " \u0e08\u0e38\u0e14";
+
+      var rate = Number(s.cnyRate || 4.85);
+      document.getElementById("statRate").textContent = "1 \u00a5 = " + rate.toFixed(2) + " \u0e3f";
+
+      var totalCny = (state.expenses || []).reduce((acc, e) => acc + (Number(e.cny) || 0), 0);
+      document.getElementById("statSpent").textContent = "\u00a5" + totalCny.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+      renderDayPills();
+      renderSchedule();
+      renderFlights();
+      renderExpenses();
+    }
+
+    var liveFlightData = { out: null, ret: null };
+
+    function parsePair(str, sep) {
+      var parts = String(str || "").split(sep || "-\x3e").map(s => s.trim());
+      return [parts[0] || "-", parts[1] || "-"];
+    }
+
+    function renderBoardingPass(leg, flightNo, dateStr, timePair, routePair, airline, pnr, bag) {
+      const [depTime, arrTime] = parsePair(timePair, "-\x3e");
+      const [depPort, arrPort] = parsePair(routePair, "-\x3e");
+      var live = liveFlightData[leg];
+      var cleanCode = String(flightNo || "").replace(new RegExp("\\s+", "g"), "").toUpperCase();
+      var googleFlightUrl = "https:/\x2fwww.google.com/search?q=" + encodeURIComponent(cleanCode + " flight status gate");
+      var fr24Url = "https:/\x2fwww.flightradar24.com/data/flights/" + encodeURIComponent(cleanCode.toLowerCase());
+
+      var gateDep = depPort.includes("T1") || depPort.includes("Terminal 1") ? "Terminal 1 \u00b7 \u0e23\u0e2d\u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28 Gate" : "\u0e23\u0e2d\u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28\u0e27\u0e31\u0e19\u0e1a\u0e34\u0e19";
+      var gateArr = arrPort.includes("T1") || arrPort.includes("Terminal 1") ? "Terminal 1" : "-";
+      var statusBadge = "\ud83c\udfab \u0e01\u0e33\u0e2b\u0e19\u0e14\u0e01\u0e32\u0e23\u0e15\u0e32\u0e21\u0e15\u0e31\u0e4b\u0e27";
+      var liveBannerHtml = "";
+
+      if (live) {
+        if (live.ok) {
+          gateDep = ("T" + (live.depTerminal || "1") + " \u00b7 Gate " + (live.depGate || "-"));
+          gateArr = ("T" + (live.arrTerminal || "1") + " \u00b7 \u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19 " + (live.arrBaggage || "-"));
+          statusBadge = ("\ud83d\udfe2 \u0e2a\u0e16\u0e32\u0e19\u0e30\u0e2a\u0e14: " + (String(live.status || "").toUpperCase()));
+          var delayNote = live.depDelay ? (" (\u0e14\u0e35\u0e40\u0e25\u0e22\u0e4c " + (live.depDelay) + " \u0e19\u0e32\u0e17\u0e35)") : " (\u0e15\u0e23\u0e07\u0e40\u0e27\u0e25\u0e32)";
+          liveBannerHtml = ("\x3cdiv class=\"live-banner\"\x3e\ud83d\udce1 \u0e14\u0e36\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e14\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08\u0e40\u0e21\u0e37\u0e48\u0e2d " + (escapeHtml(live.fetchedAt)) + " \u2014 \u0e23\u0e2d\u0e1a\u0e1a\u0e34\u0e19 " + (escapeHtml(live.flightDate)) + (escapeHtml(delayNote)) + "\x3c/div\x3e");
+        } else {
+          liveBannerHtml = ("\x3cdiv class=\"live-banner warn\"\x3e\u2139\ufe0f " + (escapeHtml(live.message || "")) + "\x3c/div\x3e");
+        }
+      }
+
+      return ("\n        \x3cdiv class=\"bp-card " + (leg === "ret" ? "ret" : "") + "\"\x3e\n          \x3cdiv class=\"bp-head\"\x3e\n            \x3cdiv\x3e\n              \x3cdiv style=\"font-size:11.5px;opacity:0.88;font-weight:700;\"\x3e" + (leg === "out" ? "\ud83d\udeeb \u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e1a\u0e34\u0e19\u0e02\u0e32\u0e44\u0e1b (OUTBOUND)" : "\ud83d\udeec \u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e1a\u0e34\u0e19\u0e02\u0e32\u0e01\u0e25\u0e31\u0e1a (RETURN)") + "\x3c/div\x3e\n              \x3cdiv style=\"font-size:18px;font-weight:800;\"\x3e" + (escapeHtml(airline)) + " \u00b7 " + (escapeHtml(cleanCode)) + "\x3c/div\x3e\n            \x3c/div\x3e\n            \x3cspan class=\"badge\" style=\"background:rgba(255,255,255,0.2);color:#FFF;\"\x3e" + (escapeHtml(statusBadge)) + "\x3c/span\x3e\n          \x3c/div\x3e\n          \x3cdiv class=\"bp-body\"\x3e\n            \x3cdiv class=\"bp-route\"\x3e\n              \x3cdiv\x3e\n                \x3cdiv class=\"bp-code\"\x3e" + (escapeHtml(depPort.split(" ")[0] || "DMK")) + "\x3c/div\x3e\n                \x3cdiv class=\"bp-time\"\x3e" + (escapeHtml(depTime)) + "\x3c/div\x3e\n                \x3cdiv class=\"bp-sub\"\x3e" + (escapeHtml(depPort)) + "\x3c/div\x3e\n              \x3c/div\x3e\n              \x3cdiv class=\"bp-plane\"\x3e\n                \x3cspan\x3e\u2500\u2500 \u2708\ufe0f \u2500\u2500\u25b6\x3c/span\x3e\n                \x3cspan\x3e" + (escapeHtml(formatShortDate(dateStr))) + "\x3c/span\x3e\n              \x3c/div\x3e\n              \x3cdiv style=\"text-align:right;\"\x3e\n                \x3cdiv class=\"bp-code\"\x3e" + (escapeHtml(arrPort.split(" ")[0] || "TFU")) + "\x3c/div\x3e\n                \x3cdiv class=\"bp-time\"\x3e" + (escapeHtml(arrTime)) + "\x3c/div\x3e\n                \x3cdiv class=\"bp-sub\"\x3e" + (escapeHtml(arrPort)) + "\x3c/div\x3e\n              \x3c/div\x3e\n            \x3c/div\x3e\n\n            \x3cdiv class=\"bp-grid\"\x3e\n              \x3cdiv class=\"bp-cell\"\x3e\n                \x3cdiv class=\"k\"\x3eBooking Code (\u0e41\u0e15\u0e30\u0e01\u0e4a\u0e2d\u0e1b)\x3c/div\x3e\n                \x3cdiv class=\"v\" style=\"cursor:pointer;color:var(--primary);\" onclick=\"copyText('" + (escapeJs(pnr)) + "')\"\x3e\ud83d\udccb " + (escapeHtml(pnr || "-")) + "\x3c/div\x3e\n              \x3c/div\x3e\n              \x3cdiv class=\"bp-cell\"\x3e\n                \x3cdiv class=\"k\"\x3e\u0e2d\u0e32\u0e04\u0e32\u0e23 / Gate \u0e02\u0e32\u0e2d\u0e2d\u0e01\x3c/div\x3e\n                \x3cdiv class=\"v " + (live && live.ok ? "gate-highlight" : "") + "\"\x3e" + (escapeHtml(gateDep)) + "\x3c/div\x3e\n              \x3c/div\x3e\n              \x3cdiv class=\"bp-cell\"\x3e\n                \x3cdiv class=\"k\"\x3e\u0e2d\u0e32\u0e04\u0e32\u0e23\u0e02\u0e32\u0e40\u0e02\u0e49\u0e32 / \u0e2a\u0e32\u0e22\u0e1e\u0e32\u0e19\x3c/div\x3e\n                \x3cdiv class=\"v\"\x3e" + (escapeHtml(gateArr)) + "\x3c/div\x3e\n              \x3c/div\x3e\n              \x3cdiv class=\"bp-cell\"\x3e\n                \x3cdiv class=\"k\"\x3e\u0e2a\u0e31\u0e21\u0e20\u0e32\u0e23\u0e30 \x26 \u0e17\u0e35\u0e48\u0e19\u0e31\u0e48\u0e07\x3c/div\x3e\n                \x3cdiv class=\"v\" style=\"font-size:12.5px;\"\x3e" + (escapeHtml(bag || "-")) + "\x3c/div\x3e\n              \x3c/div\x3e\n            \x3c/div\x3e\n\n            " + (liveBannerHtml) + "\n\n            \x3cdiv class=\"card-actions\" style=\"margin-top:12px;\"\x3e\n              \x3cbutton class=\"act-btn map\" type=\"button\" onclick=\"checkLiveFlight('" + (escapeJs(cleanCode)) + "','" + (leg) + "')\"\x3e\ud83d\udce1 \u0e14\u0e36\u0e07 Gate \u0e2a\u0e14 (API)\x3c/button\x3e\n              \x3ca class=\"act-btn\" href=\"" + (escapeAttr(googleFlightUrl)) + "\" target=\"_blank\" rel=\"noopener\"\x3e\ud83d\udd0e \u0e40\u0e0a\u0e47\u0e01 Gate \u0e1a\u0e19 Google\x3c/a\x3e\n              \x3ca class=\"act-btn\" href=\"" + (escapeAttr(fr24Url)) + "\" target=\"_blank\" rel=\"noopener\"\x3e\ud83d\udef0\ufe0f \u0e40\u0e23\u0e14\u0e32\u0e23\u0e4c\u0e2a\u0e14 FR24\x3c/a\x3e\n            \x3c/div\x3e\n          \x3c/div\x3e\n        \x3c/div\x3e\n      ");
+    }
+
+    function renderFlights() {
+      var el = document.getElementById("flightsContainer");
+      if (!el) return;
+      var s = state.settings || {};
+      var airline = s.airline || "Thai AirAsia";
+      var pnr = s.bookingCode || "PDH6NZ";
+      var bag = s.baggageInfo || "Cabin Baggage 7kg \u00b7 Economy";
+
+      el.innerHTML = ("\n        \x3cdiv style=\"display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px;flex-wrap:wrap;gap:8px;\"\x3e\n          \x3cdiv style=\"font-size:13px;color:var(--text-muted);\"\x3e\u0e14\u0e36\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e08\u0e32\u0e01\u0e0a\u0e35\u0e15 \x3cstrong\x3eSettings\x3c/strong\x3e (\u0e41\u0e01\u0e49\u0e40\u0e25\u0e02\u0e44\u0e1f\u0e25\u0e15\u0e4c\u0e43\u0e19 Sheet \u0e2b\u0e23\u0e37\u0e2d\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e14\u0e49\u0e32\u0e19\u0e02\u0e27\u0e32\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22)\x3c/div\x3e\n          \x3cbutton class=\"edit-chip-btn\" type=\"button\" onclick=\"openFlightSettingsModal()\"\x3e\u2699\ufe0f \u0e41\u0e01\u0e49\u0e44\u0e02\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e1a\u0e34\u0e19 / API Key\x3c/button\x3e\n        \x3c/div\x3e\n        " + (renderBoardingPass("out", s.outboundFlight || "FD562", s.outboundDate || "2027-01-22", s.outboundTime || "22:10 -\x3e 02:00 (+1)", s.outboundRoute || "DMK (Terminal 1) -\x3e TFU (Terminal 1)", airline, pnr, bag)) + "\n        " + (renderBoardingPass("ret", s.returnFlight || "FD563", s.returnDate || "2027-01-28", s.returnTime || "02:50 -\x3e 04:55", s.returnRoute || "TFU (Terminal 1) -\x3e DMK (Terminal 1)", airline, pnr, bag)) + "\n        \x3cdiv class=\"meta-row\" style=\"font-size:12.5px;margin-top:8px;\"\x3e\n          \ud83d\udca1 \x3cstrong\x3e\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e02 Gate:\x3c/strong\x3e \u0e2a\u0e19\u0e32\u0e21\u0e1a\u0e34\u0e19\u0e14\u0e2d\u0e19\u0e40\u0e21\u0e37\u0e2d\u0e07 (DMK) \u0e41\u0e25\u0e30\u0e40\u0e09\u0e34\u0e07\u0e15\u0e39\u0e40\u0e17\u0e35\u0e22\u0e19\u0e1d\u0e39 (TFU) \u0e08\u0e30\u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28\u0e40\u0e25\u0e02 Gate \u0e08\u0e23\u0e34\u0e07\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \x3cstrong\x3e3\u20136 \u0e0a\u0e31\u0e48\u0e27\u0e42\u0e21\u0e07\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2d\u0e2d\u0e01\x3c/strong\x3e \u0e43\u0e19\u0e27\u0e31\u0e19\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21 \x3cstrong\x3e\"\ud83d\udd0e \u0e40\u0e0a\u0e47\u0e01 Gate \u0e1a\u0e19 Google\"\x3c/strong\x3e (\u0e14\u0e39\u0e1f\u0e23\u0e35\u0e17\u0e31\u0e19\u0e17\u0e35) \u0e2b\u0e23\u0e37\u0e2d\u0e43\u0e2a\u0e48 Free Key \u0e08\u0e32\u0e01 \x3ccode\x3eaviationstack.com\x3c/code\x3e \u0e43\u0e19\u0e0a\u0e48\u0e2d\u0e07\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e14\u0e36\u0e07\u0e40\u0e02\u0e49\u0e32\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e43\u0e1a\u0e19\u0e35\u0e49\u0e42\u0e14\u0e22\u0e15\u0e23\u0e07\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a\n        \x3c/div\x3e\n      ");
+    }
+
+    function checkLiveFlight(code, leg) {
+      if (!IS_GAS) {
+        liveFlightData[leg] = { ok: false, message: "\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07 \u2014 \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e1b\u0e34\u0e14\u0e1c\u0e48\u0e32\u0e19\u0e25\u0e34\u0e07\u0e01\u0e4c Web App \u0e08\u0e23\u0e34\u0e07\u0e08\u0e30\u0e27\u0e34\u0e48\u0e07\u0e14\u0e36\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e2a\u0e14\u0e02\u0e2d\u0e07 " + code + " \u0e08\u0e32\u0e01 API \u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e17\u0e35 (\u0e2b\u0e23\u0e37\u0e2d\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21 \"\u0e40\u0e0a\u0e47\u0e01 Gate \u0e1a\u0e19 Google\" \u0e02\u0e49\u0e32\u0e07\u0e46 \u0e44\u0e14\u0e49\u0e40\u0e25\u0e22)" };
+        renderFlights();
+        return;
+      }
+      showToast("\ud83d\udce1 \u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e0a\u0e47\u0e01\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e2a\u0e14\u0e02\u0e2d\u0e07\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e1a\u0e34\u0e19 " + code + "...");
+      google.script.run
+        .withSuccessHandler(res => {
+          liveFlightData[leg] = res;
+          renderFlights();
+          showToast(res.ok ? "\u2705 \u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e2a\u0e14 " + code + " \u0e41\u0e25\u0e49\u0e27" : "\u2139\ufe0f \u0e14\u0e39\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e1a\u0e19\u0e01\u0e32\u0e23\u0e4c\u0e14");
+        })
+        .withFailureHandler(err => showToast("\u26a0\ufe0f \u0e40\u0e0a\u0e47\u0e01\u0e44\u0e1f\u0e25\u0e15\u0e4c\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: " + err.message))
+        .fetchLiveFlightStatus(code);
+    }
+
+    function openFlightSettingsModal() {
+      var s = state.settings || {};
+      document.getElementById("fsAirline").value = s.airline || "Thai AirAsia";
+      document.getElementById("fsPnr").value = s.bookingCode || "PDH6NZ";
+      document.getElementById("fsBag").value = s.baggageInfo || "";
+      document.getElementById("fsOutFlight").value = s.outboundFlight || "FD562";
+      document.getElementById("fsOutDate").value = s.outboundDate || "2027-01-22";
+      document.getElementById("fsOutTime").value = s.outboundTime || "";
+      document.getElementById("fsOutRoute").value = s.outboundRoute || "";
+      document.getElementById("fsRetFlight").value = s.returnFlight || "FD563";
+      document.getElementById("fsRetDate").value = s.returnDate || "2027-01-28";
+      document.getElementById("fsRetTime").value = s.returnTime || "";
+      document.getElementById("fsRetRoute").value = s.returnRoute || "";
+      document.getElementById("fsApiKey").value = "";
+      openModal("flightSettingsModal");
+    }
+
+    function submitFlightSettings() {
+      var rawKey = document.getElementById("fsApiKey").value.trim();
+      var payload = {
+        airline: document.getElementById("fsAirline").value.trim(),
+        bookingCode: document.getElementById("fsPnr").value.trim().toUpperCase(),
+        baggageInfo: document.getElementById("fsBag").value.trim(),
+        outboundFlight: document.getElementById("fsOutFlight").value.trim().toUpperCase(),
+        outboundDate: document.getElementById("fsOutDate").value,
+        outboundTime: document.getElementById("fsOutTime").value.trim(),
+        outboundRoute: document.getElementById("fsOutRoute").value.trim(),
+        returnFlight: document.getElementById("fsRetFlight").value.trim().toUpperCase(),
+        returnDate: document.getElementById("fsRetDate").value,
+        returnTime: document.getElementById("fsRetTime").value.trim(),
+        returnRoute: document.getElementById("fsRetRoute").value.trim(),
+        flightApiKey: rawKey ? rawKey : "__KEEP__"
+      };
+      closeModal("flightSettingsModal");
+      Object.assign(state.settings, payload);
+      saveCache(state);
+      renderAll();
+
+      if (IS_GAS) {
+        setSyncStatus("loading", "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e1a\u0e34\u0e19\u0e25\u0e07\u0e0a\u0e35\u0e15 Settings...");
+        google.script.run
+          .withSuccessHandler(data => {
+            state = data;
+            saveCache(data);
+            setSyncStatus("", "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e08\u0e32\u0e01 Sheet: " + data.updatedAt);
+            renderAll();
+            showToast("\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e1a\u0e34\u0e19\u0e25\u0e07\u0e0a\u0e35\u0e15 Settings \u0e41\u0e25\u0e49\u0e27");
+          })
+          .withFailureHandler(err => showToast("\u26a0\ufe0f \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: " + err.message))
+          .updateFlightSettings(payload);
+      } else {
+        showToast("\u2705 \u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e1a\u0e34\u0e19\u0e41\u0e25\u0e49\u0e27 (\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27)");
+      }
+    }
+
+    function getUniqueDays() {
+      var map = new Map();
+      (state.schedule || []).forEach(item => {
+        if (!item.date) return;
+        if (!map.has(item.date)) {
+          map.set(item.date, {
+            date: item.date,
+            label: item.dateLabel || item.date,
+            zone: item.zone || "Chengdu"
+          });
+        } else if ((item.zone || "").toLowerCase().includes("xiling")) {
+          map.get(item.date).zone = "Xiling";
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function renderDayPills() {
+      var days = getUniqueDays();
+      if (activeDay !== "ALL" && !days.some(d => d.date === activeDay)) {
+        activeDay = days.length ? days[0].date : "ALL";
+      }
+      var html = ("\x3cbutton class=\"day-pill " + (activeDay === "ALL" ? "active" : "") + "\" onclick=\"selectDay('ALL')\"\x3e\n        \x3cdiv class=\"dp-top\"\x3e\u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21\x3c/div\x3e\n        \x3cdiv class=\"dp-main\"\x3e\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19 (" + ((state.schedule || []).length) + ")\x3c/div\x3e\n      \x3c/button\x3e");
+
+      days.forEach((d, idx) => {
+        var icon = d.zone.toLowerCase().includes("xiling") ? "\ud83c\udfc2" : "\ud83d\udc3c";
+        html += ("\x3cbutton class=\"day-pill " + (activeDay === d.date ? "active" : "") + "\" onclick=\"selectDay('" + (escapeAttr(d.date)) + "')\"\x3e\n          \x3cdiv class=\"dp-top\"\x3eDay " + (idx + 1) + " \u00b7 " + (escapeHtml(d.zone)) + "\x3c/div\x3e\n          \x3cdiv class=\"dp-main\"\x3e" + (icon) + " " + (escapeHtml(d.label)) + "\x3c/div\x3e\n        \x3c/button\x3e");
+      });
+      var pillsEl = document.getElementById("dayPills");
+      pillsEl.innerHTML = html;
+      requestAnimationFrame(() => {
+        updateDayArrows();
+        var activeBtn = pillsEl.querySelector(".day-pill.active");
+        if (activeBtn && window.innerWidth < 768) {
+          activeBtn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        }
+      });
+
+      
+      var selectedObj = days.find(d => d.date === activeDay);
+      var isSnow = selectedObj && selectedObj.zone.toLowerCase().includes("xiling");
+      document.body.classList.toggle("zone-snow", Boolean(isSnow));
+    }
+
+    function scrollDays(delta) {
+      var el = document.getElementById("dayPills");
+      if (el) el.scrollBy({ left: delta, behavior: "smooth" });
+    }
+
+    function updateDayArrows() {
+      var el = document.getElementById("dayPills");
+      var prev = document.getElementById("dayPrevBtn");
+      var next = document.getElementById("dayNextBtn");
+      if (!el || !prev || !next) return;
+      var hasOverflow = window.innerWidth < 768 && (el.scrollWidth - el.clientWidth > 6);
+      prev.classList.toggle("visible", hasOverflow && el.scrollLeft > 4);
+      next.classList.toggle("visible", hasOverflow && (el.scrollLeft + el.clientWidth < el.scrollWidth - 4));
+    }
+
+    function selectDay(day) {
+      activeDay = day;
+      if (day !== "ALL") {
+        document.getElementById("fDate").value = day;
+        document.getElementById("eDate").value = day;
+      }
+      renderDayPills();
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      var q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      var filtered = (state.schedule || []).filter(item => {
+        if (activeDay !== "ALL" && item.date !== activeDay) return false;
+        if (!q) return true;
+        return [item.title, item.chineseName, item.transport, item.notes, item.period, item.zone]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+
+      var container = document.getElementById("scheduleList");
+      if (!filtered.length) {
+        container.innerHTML = ("\x3cdiv class=\"empty-state\"\x3e\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e43\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e17\u0e35\u0e48\u0e40\u0e25\u0e37\u0e2d\u0e01\x3cbr\x3e\x3csmall\x3e\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e41\u0e16\u0e27\u0e43\u0e19 Google Sheet \u0e2b\u0e23\u0e37\u0e2d\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21 \"+ \u0e40\u0e1e\u0e34\u0e48\u0e21\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\" \u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22\x3c/small\x3e\x3c/div\x3e");
+        return;
+      }
+
+      
+      var groups = [];
+      var groupMap = new Map();
+      filtered.forEach(item => {
+        var key = activeDay === "ALL"
+          ? ("" + (item.dateLabel || item.date) + " \u00b7 " + (item.period || "\u0e41\u0e1e\u0e25\u0e19"))
+          : (item.period || "\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23");
+        if (!groupMap.has(key)) {
+          var arr = [];
+          groupMap.set(key, arr);
+          groups.push({ label: key, items: arr });
+        }
+        groupMap.get(key).push(item);
+      });
+
+      var periodIcon = p => p.includes("\u0e40\u0e0a\u0e49\u0e32") ? "\ud83c\udf05" : p.includes("\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07") ? "\u2600\ufe0f" : p.includes("\u0e40\u0e22\u0e47\u0e19") ? "\ud83c\udf06" : "\ud83d\udccd";
+
+      container.innerHTML = groups.map(g => ("\n        \x3cdiv class=\"period-group\"\x3e\n          \x3cdiv class=\"period-header\"\x3e\n            \x3cspan\x3e" + (periodIcon(g.label)) + " " + (escapeHtml(g.label)) + "\x3c/span\x3e\n            \x3cdiv class=\"period-line\"\x3e\x3c/div\x3e\n          \x3c/div\x3e\n          " + (g.items.map(renderCard).join("")) + "\n        \x3c/div\x3e\n      ")).join("");
+    }
+
+    var expandedPhotoRows = new Set();
+    var lbState = { urls: [], index: 0, title: "", cn: "" };
+
+    function parseImageUrls(raw) {
+      if (!raw) return [];
+      return String(raw)
+        .split(new RegExp("[\\|\\n]+"))
+        .map(u => u.trim())
+        .filter(u => new RegExp("^(https?:/\x2f|data:image/|\\./)", "i").test(u));
+    }
+
+    function handleCardTap(ev, rowIndex) {
+      if (ev.target.closest("button, a, input, select, .photo-thumb-wrap")) return;
+      if (expandedPhotoRows.has(rowIndex)) {
+        expandedPhotoRows.delete(rowIndex);
+      } else {
+        expandedPhotoRows.add(rowIndex);
+      }
+      var drawer = document.getElementById("photoDrawer_" + rowIndex);
+      if (drawer) {
+        drawer.classList.toggle("open", expandedPhotoRows.has(rowIndex));
+      }
+    }
+
+    function openPhotoLightbox(ev, rowIndex, idx) {
+      if (ev) ev.stopPropagation();
+      var item = (state.schedule || []).find(i => i.rowIndex === rowIndex);
+      if (!item) return;
+      var urls = parseImageUrls(item.imageUrl);
+      if (!urls.length) return;
+
+      lbState = {
+        urls: urls,
+        index: Math.max(0, Math.min(idx || 0, urls.length - 1)),
+        title: item.title || "",
+        cn: item.chineseName || ""
+      };
+      updateLightboxView();
+      openModal("photoLightboxModal");
+    }
+
+    function stepLightbox(delta) {
+      if (!lbState.urls.length) return;
+      lbState.index = (lbState.index + delta + lbState.urls.length) % lbState.urls.length;
+      updateLightboxView();
+    }
+
+    function updateLightboxView() {
+      document.getElementById("lbTitle").textContent = lbState.title;
+      document.getElementById("lbCn").textContent = lbState.cn;
+      document.getElementById("lbImg").src = lbState.urls[lbState.index] || "";
+      document.getElementById("lbCounter").textContent = (lbState.index + 1) + " / " + lbState.urls.length;
+      var multi = lbState.urls.length > 1;
+      document.getElementById("lbPrevBtn").style.visibility = multi ? "visible" : "hidden";
+      document.getElementById("lbNextBtn").style.visibility = multi ? "visible" : "hidden";
+      var searchQ = encodeURIComponent((lbState.cn || lbState.title) + " \u6210\u90fd \u95e8\u5934");
+      document.getElementById("lbMoreGoogle").href = "https:/\x2fwww.google.com/search?tbm=isch\x26q=" + searchQ;
+    }
+
+    function renderCard(item) {
+      var isXiling = (item.zone || "").toLowerCase().includes("xiling");
+      var zoneClass = isXiling ? "zone-xl" : "zone-cd";
+      var timeBadge = item.time ? ("\x3cspan class=\"badge time-b\"\x3e\ud83d\udd52 " + (escapeHtml(item.time)) + "\x3c/span\x3e") : "";
+      var imgs = parseImageUrls(item.imageUrl);
+      var isOpen = expandedPhotoRows.has(item.rowIndex);
+      var photoSearchUrl = "https:/\x2fwww.google.com/search?tbm=isch\x26q=" + encodeURIComponent((item.chineseName || item.title) + " \u6210\u90fd \u95e8\u5934");
+
+      var photoBadge = imgs.length
+        ? ("\x3cspan class=\"badge photo-b\"\x3e\ud83d\uddbc\ufe0f \u0e41\u0e15\u0e30\u0e14\u0e39\u0e23\u0e39\u0e1b (" + (imgs.length) + ")\x3c/span\x3e")
+        : ("\x3cspan class=\"badge photo-b\"\x3e\ud83d\uddbc\ufe0f \u0e41\u0e15\u0e30\u0e14\u0e39\u0e23\u0e39\u0e1b\u0e2b\u0e19\u0e49\u0e32\u0e23\u0e49\u0e32\u0e19\x3c/span\x3e");
+
+      var photoDrawerHtml = ("\n        \x3cdiv id=\"photoDrawer_" + (item.rowIndex) + "\" class=\"card-photo-drawer " + (isOpen ? "open" : "") + "\"\x3e\n          " + (imgs.length ? ("\n            \x3cdiv style=\"display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:12px;color:#475569;\"\x3e\n              \x3cspan\x3e\ud83d\udcf8 \x3cstrong\x3e\u0e08\u0e38\u0e14\u0e2a\u0e31\u0e07\u0e40\u0e01\u0e15\u0e2b\u0e19\u0e49\u0e32\u0e23\u0e49\u0e32\u0e19 / \u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48\u0e08\u0e23\u0e34\u0e07\x3c/strong\x3e (\u0e41\u0e15\u0e30\u0e17\u0e35\u0e48\u0e23\u0e39\u0e1b\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e02\u0e22\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48)\x3c/span\x3e\n              \x3ca href=\"" + (escapeAttr(photoSearchUrl)) + "\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--primary);font-weight:700;text-decoration:none;\"\x3e\u0e14\u0e39\u0e21\u0e38\u0e21\u0e2d\u0e37\u0e48\u0e19\u0e40\u0e1e\u0e34\u0e48\u0e21 \u2197\x3c/a\x3e\n            \x3c/div\x3e\n            \x3cdiv class=\"photo-strip\"\x3e\n              " + (imgs.map((u, idx) => ("\n                \x3cdiv class=\"photo-thumb-wrap\" onclick=\"openPhotoLightbox(event, " + (item.rowIndex) + ", " + (idx) + ")\"\x3e\n                  \x3cimg src=\"" + (escapeAttr(u)) + "\" alt=\"" + (escapeAttr(item.title)) + "\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.parentElement.style.display='none'\"\x3e\n                  \x3cspan class=\"photo-zoom-tag\"\x3e\ud83d\udd0d \u0e02\u0e22\u0e32\u0e22 (" + (idx + 1) + "/" + (imgs.length) + ")\x3c/span\x3e\n                \x3c/div\x3e\n              ")).join("")) + "\n            \x3c/div\x3e\n          ") : ("\n            \x3cdiv style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#475569;\"\x3e\n              \x3cspan\x3e\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e41\u0e19\u0e1a\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e43\u0e19\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e19\u0e35\u0e49 (\u0e27\u0e32\u0e07\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e23\u0e39\u0e1b\u0e43\u0e19\u0e1b\u0e38\u0e48\u0e21 \u270f\ufe0f \u0e41\u0e01\u0e49\u0e44\u0e02 \u0e2b\u0e23\u0e37\u0e2d\u0e04\u0e2d\u0e25\u0e31\u0e21\u0e19\u0e4c L \u0e43\u0e19 Sheet \u0e44\u0e14\u0e49\u0e40\u0e25\u0e22)\x3c/span\x3e\n              \x3ca class=\"act-btn map\" style=\"flex:0 0 auto;padding:6px 12px;\" href=\"" + (escapeAttr(photoSearchUrl)) + "\" target=\"_blank\" rel=\"noopener\"\x3e\ud83d\udd0d \u0e04\u0e49\u0e19\u0e23\u0e39\u0e1b\u0e2b\u0e19\u0e49\u0e32\u0e23\u0e49\u0e32\u0e19\u0e1a\u0e19 Google\x3c/a\x3e\n            \x3c/div\x3e\n          ")) + "\n        \x3c/div\x3e\n      ");
+
+      return ("\n        \x3carticle class=\"place-card " + (item.done ? "done" : "") + "\" onclick=\"handleCardTap(event, " + (item.rowIndex) + ")\"\x3e\n          \x3cdiv class=\"card-top\"\x3e\n            \x3cdiv\x3e\n              \x3cdiv class=\"card-badges\"\x3e\n                \x3cspan class=\"badge " + (zoneClass) + "\"\x3e" + (isXiling ? "\ud83c\udfd4\ufe0f Xiling" : "\ud83d\udc3c Chengdu") + "\x3c/span\x3e\n                " + (timeBadge) + "\n                \x3cspan class=\"badge\"\x3e" + (escapeHtml(item.dateLabel || item.date)) + "\x3c/span\x3e\n                " + (photoBadge) + "\n              \x3c/div\x3e\n              \x3ch3 class=\"place-title\"\x3e" + (escapeHtml(item.title)) + "\x3c/h3\x3e\n              " + (item.chineseName ? ("\x3cdiv class=\"place-cn cn-text\"\x3e" + (escapeHtml(item.chineseName)) + "\x3c/div\x3e") : "") + "\n            \x3c/div\x3e\n            \x3cdiv class=\"card-head-right\"\x3e\n              \x3cbutton class=\"edit-chip-btn\" type=\"button\" title=\"\u0e41\u0e01\u0e49\u0e44\u0e02\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e19\u0e35\u0e49\" onclick=\"openEditSchedule(" + (item.rowIndex) + ")\"\x3e\u270f\ufe0f \u0e41\u0e01\u0e49\u0e44\u0e02\x3c/button\x3e\n              \x3cbutton class=\"check-btn " + (item.done ? "checked" : "") + "\" type=\"button\" title=\"\u0e15\u0e34\u0e4a\u0e01\u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19\" onclick=\"toggleDone(" + (item.rowIndex) + ", " + (!item.done) + ")\"\x3e\n                " + (item.done ? "\u2713" : "") + "\n              \x3c/button\x3e\n            \x3c/div\x3e\n          \x3c/div\x3e\n\n          " + (photoDrawerHtml) + "\n\n          " + (item.transport ? ("\x3cdiv class=\"meta-row\"\x3e\ud83d\ude87 \x3cstrong\x3e\u0e01\u0e32\u0e23\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07:\x3c/strong\x3e " + (escapeHtml(item.transport)) + "\x3c/div\x3e") : "") + "\n          " + (item.notes ? ("\x3cdiv class=\"tip-row\"\x3e\ud83d\udca1 " + (escapeHtml(item.notes)) + "\x3c/div\x3e") : "") + "\n\n          \x3cdiv class=\"card-actions\"\x3e\n            " + (item.mapUrl ? ("\x3ca class=\"act-btn map\" href=\"" + (escapeAttr(item.mapUrl)) + "\" target=\"_blank\" rel=\"noopener\"\x3e\ud83d\udccd Google Maps\x3c/a\x3e") : "") + "\n            " + (item.chineseName ? ("\x3cbutton class=\"act-btn\" type=\"button\" onclick=\"copyText('" + (escapeJs(item.chineseName)) + "')\"\x3e\ud83d\udccb \u0e01\u0e4a\u0e2d\u0e1b\u0e0a\u0e37\u0e48\u0e2d\u0e08\u0e35\u0e19\x3c/button\x3e") : "") + "\n            " + (item.chineseName ? ("\x3cbutton class=\"act-btn\" type=\"button\" onclick=\"openTaxiCard('" + (escapeJs(item.title)) + "','" + (escapeJs(item.chineseName)) + "','" + (escapeJs(item.transport || "")) + "')\"\x3e\ud83d\ude95 \u0e42\u0e0a\u0e27\u0e4c\u0e04\u0e19\u0e02\u0e31\u0e1a\x3c/button\x3e") : "") + "\n          \x3c/div\x3e\n        \x3c/article\x3e\n      ");
+    }
+
+    function renderExpenses() {
+      var s = state.settings || {};
+      var rate = Number(s.cnyRate || 4.85);
+      var travelers = Math.max(1, Number(s.travelers || 2));
+      var exps = state.expenses || [];
+
+      var totalCny = exps.reduce((sum, e) => sum + (Number(e.cny) || 0), 0);
+      var totalThb = exps.reduce((sum, e) => sum + (Number(e.thb) || (Number(e.cny) || 0) * rate), 0);
+
+      document.getElementById("expTotalCny").textContent = "\u00a5" + totalCny.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("expTotalThb").textContent = "\u0e3f" + Math.round(totalThb).toLocaleString("en-US");
+      document.getElementById("expPerPerson").textContent = "\u0e3f" + Math.round(totalThb / travelers).toLocaleString("en-US");
+      document.getElementById("expRateSub").textContent = ("\u0e40\u0e23\u0e17 " + (rate.toFixed(2)) + " \u0e1a\u0e32\u0e17/\u0e2b\u0e22\u0e27\u0e19 (\u0e41\u0e01\u0e49\u0e44\u0e14\u0e49\u0e43\u0e19\u0e0a\u0e35\u0e15 Settings)");
+      document.getElementById("expTravelersSub").textContent = ("\u0e2b\u0e32\u0e23 " + (travelers) + " \u0e04\u0e19 (\u0e41\u0e01\u0e49\u0e44\u0e14\u0e49\u0e43\u0e19\u0e0a\u0e35\u0e15 Settings)");
+
+      var listEl = document.getElementById("expenseList");
+      if (!exps.length) {
+        listEl.innerHTML = ("\x3cdiv class=\"empty-state\"\x3e\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\x3cbr\x3e\x3csmall\x3e\u0e01\u0e14 \"+ \u0e40\u0e1e\u0e34\u0e48\u0e21\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\" \u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e1e\u0e34\u0e21\u0e1e\u0e4c\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e43\u0e19\u0e0a\u0e35\u0e15 Expenses \u0e44\u0e14\u0e49\u0e40\u0e25\u0e22\x3c/small\x3e\x3c/div\x3e");
+        return;
+      }
+
+      listEl.innerHTML = exps.slice().reverse().map(e => ("\n        \x3cdiv class=\"exp-item\"\x3e\n          \x3cdiv\x3e\n            \x3cdiv style=\"font-weight:700;font-size:15px;\"\x3e" + (escapeHtml(e.item)) + "\x3c/div\x3e\n            \x3cdiv style=\"font-size:12px;color:#64748B;\"\x3e" + (escapeHtml(e.date)) + " \u00b7 " + (escapeHtml(e.category)) + " \u00b7 \u0e08\u0e48\u0e32\u0e22\u0e42\u0e14\u0e22 " + (escapeHtml(e.payer || "-")) + " " + (e.note ? "\u00b7 " + escapeHtml(e.note) : "") + "\x3c/div\x3e\n          \x3c/div\x3e\n          \x3cdiv style=\"display:flex;align-items:center;gap:10px;\"\x3e\n            \x3cdiv class=\"exp-amt\"\x3e\n              \x3cdiv class=\"exp-cny\"\x3e\u00a5" + (Number(e.cny || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })) + "\x3c/div\x3e\n              \x3cdiv class=\"exp-thb\"\x3e\u2248 \u0e3f" + (Math.round(Number(e.thb) || Number(e.cny || 0) * rate).toLocaleString("en-US")) + "\x3c/div\x3e\n            \x3c/div\x3e\n            \x3cbutton class=\"edit-chip-btn\" type=\"button\" onclick=\"openEditExpense(" + (e.rowIndex) + ")\"\x3e\u270f\ufe0f \u0e41\u0e01\u0e49\u0e44\u0e02\x3c/button\x3e\n          \x3c/div\x3e\n        \x3c/div\x3e\n      ")).join("");
+    }
+
+    function toggleDone(rowIndex, nextVal) {
+      var target = (state.schedule || []).find(i => i.rowIndex === rowIndex);
+      if (target) target.done = nextVal;
+      saveCache(state);
+      renderAll();
+
+      if (IS_GAS) {
+        google.script.run
+          .withSuccessHandler(() => showToast(nextVal ? "\u2705 \u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e07 Sheet \u0e41\u0e25\u0e49\u0e27" : "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19\u0e41\u0e25\u0e49\u0e27"))
+          .withFailureHandler(() => showToast("\u26a0\ufe0f \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e07 Sheet \u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08"))
+          .toggleScheduleDone(rowIndex, nextVal);
+      } else {
+        showToast(nextVal ? "\u2705 \u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19\u0e41\u0e25\u0e49\u0e27 (\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27)" : "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e40\u0e0a\u0e47\u0e01\u0e2d\u0e34\u0e19\u0e41\u0e25\u0e49\u0e27");
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("scheduleView").style.display = tab === "schedule" ? "block" : "none";
+      document.getElementById("flightsView").style.display = tab === "flights" ? "block" : "none";
+      document.getElementById("expensesView").style.display = tab === "expenses" ? "block" : "none";
+      document.getElementById("tabSched").classList.toggle("active", tab === "schedule");
+      document.getElementById("tabFlight").classList.toggle("active", tab === "flights");
+      document.getElementById("tabExp").classList.toggle("active", tab === "expenses");
+      document.getElementById("fabAdd").textContent = tab === "flights" ? "\u2699\ufe0f \u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32" : "+ \u0e40\u0e1e\u0e34\u0e48\u0e21";
+    }
+
+    function openAddModal() {
+      if (activeTab === "flights") {
+        openFlightSettingsModal();
+        return;
+      }
+      if (activeTab === "expenses") {
+        document.getElementById("expModalTitle").textContent = "+ \u0e08\u0e14\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\u0e25\u0e07 Google Sheet";
+        document.getElementById("eRowIndex").value = "";
+        document.getElementById("eDate").value = activeDay !== "ALL" ? activeDay : "2026-01-23";
+        document.getElementById("eCat").value = "Food";
+        document.getElementById("eItem").value = "";
+        document.getElementById("eCny").value = "";
+        document.getElementById("ePayer").value = "\u0e01\u0e2d\u0e07\u0e01\u0e25\u0e32\u0e07";
+        document.getElementById("eNote").value = "";
+        document.getElementById("expDeleteBtn").style.display = "none";
+        document.getElementById("expSubmitBtn").textContent = "\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e07 Sheet";
+        openModal("addExpModal");
+      } else {
+        document.getElementById("schedModalTitle").textContent = "+ \u0e40\u0e1e\u0e34\u0e48\u0e21\u0e08\u0e38\u0e14\u0e41\u0e27\u0e30\u0e43\u0e2b\u0e21\u0e48\u0e25\u0e07 Google Sheet";
+        document.getElementById("fRowIndex").value = "";
+        document.getElementById("fDate").value = activeDay !== "ALL" ? activeDay : "2026-01-23";
+        document.getElementById("fPeriod").value = "\u0e40\u0e0a\u0e49\u0e32";
+        document.getElementById("fTime").value = "";
+        document.getElementById("fZone").value = "Chengdu";
+        document.getElementById("fTitle").value = "";
+        document.getElementById("fCn").value = "";
+        document.getElementById("fTransport").value = "";
+        document.getElementById("fMapUrl").value = "";
+        document.getElementById("fImageUrl").value = "";
+        document.getElementById("fNotes").value = "";
+        document.getElementById("schedDeleteBtn").style.display = "none";
+        document.getElementById("schedSubmitBtn").textContent = "\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e07 Sheet";
+        openModal("addSchedModal");
+      }
+    }
+
+    function openEditSchedule(rowIndex) {
+      var item = (state.schedule || []).find(i => i.rowIndex === rowIndex);
+      if (!item) return;
+
+      document.getElementById("schedModalTitle").textContent = "\u270f\ufe0f \u0e41\u0e01\u0e49\u0e44\u0e02\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e01\u0e32\u0e23\u0e4c\u0e14";
+      document.getElementById("fRowIndex").value = String(item.rowIndex);
+      document.getElementById("fDate").value = new RegExp("^\\d{4}-\\d{2}-\\d{2}$").test(item.date || "") ? item.date : "2027-01-23";
+      document.getElementById("fPeriod").value = ["\u0e40\u0e0a\u0e49\u0e32", "\u0e40\u0e17\u0e35\u0e48\u0e22\u0e07", "\u0e40\u0e22\u0e47\u0e19"].includes(item.period) ? item.period : "\u0e40\u0e0a\u0e49\u0e32";
+      document.getElementById("fTime").value = item.time || "";
+      document.getElementById("fZone").value = (item.zone || "").toLowerCase().includes("xiling") ? "Xiling" : "Chengdu";
+      document.getElementById("fTitle").value = item.title || "";
+      document.getElementById("fCn").value = item.chineseName || "";
+      document.getElementById("fTransport").value = item.transport || "";
+      document.getElementById("fMapUrl").value = item.mapUrl || "";
+      document.getElementById("fImageUrl").value = item.imageUrl || "";
+      document.getElementById("fNotes").value = item.notes || "";
+      document.getElementById("schedDeleteBtn").style.display = "inline-flex";
+      document.getElementById("schedSubmitBtn").textContent = "\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e41\u0e01\u0e49\u0e44\u0e02";
+      openModal("addSchedModal");
+    }
+
+    function formatShortDate(iso) {
+      var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var m = new RegExp("^(\\d{4})-(\\d{2})-(\\d{2})$").exec(iso || "");
+      if (!m) return iso;
+      return String(parseInt(m[3], 10)).padStart(2, "0") + " " + months[parseInt(m[2], 10) - 1];
+    }
+
+    function submitSchedule() {
+      var title = document.getElementById("fTitle").value.trim();
+      if (!title) return showToast("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48");
+
+      var editingRow = Number(document.getElementById("fRowIndex").value || 0);
+      var existing = editingRow ? (state.schedule || []).find(i => i.rowIndex === editingRow) : null;
+      var autoMap = "https:/\x2fwww.google.com/maps/search/?api=1\x26query=" + encodeURIComponent(title + " Chengdu");
+
+      var payload = {
+        rowIndex: editingRow || undefined,
+        date: document.getElementById("fDate").value || "2027-01-23",
+        period: document.getElementById("fPeriod").value,
+        time: document.getElementById("fTime").value.trim(),
+        zone: document.getElementById("fZone").value,
+        title: title,
+        chineseName: document.getElementById("fCn").value.trim(),
+        transport: document.getElementById("fTransport").value.trim(),
+        mapUrl: document.getElementById("fMapUrl").value.trim() || autoMap,
+        imageUrl: document.getElementById("fImageUrl").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        category: existing ? (existing.category || "Sightseeing") : "Sightseeing"
+      };
+
+      closeModal("addSchedModal");
+
+      
+      if (editingRow && existing) {
+        Object.assign(existing, payload, { dateLabel: formatShortDate(payload.date) });
+        saveCache(state);
+        renderAll();
+      }
+
+      if (IS_GAS) {
+        setSyncStatus("loading", editingRow ? "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e41\u0e01\u0e49\u0e44\u0e02\u0e25\u0e07 Google Sheet..." : "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e07 Google Sheet...");
+        var runner = google.script.run
+          .withSuccessHandler(data => {
+            state = data;
+            saveCache(data);
+            setSyncStatus("", "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e08\u0e32\u0e01 Sheet: " + data.updatedAt);
+            renderAll();
+            showToast(editingRow ? "\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e41\u0e01\u0e49\u0e44\u0e02\u0e25\u0e07 Google Sheet \u0e41\u0e25\u0e49\u0e27" : "\u2705 \u0e40\u0e1e\u0e34\u0e48\u0e21\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e25\u0e07 Google Sheet \u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22");
+          })
+          .withFailureHandler(err => {
+            setSyncStatus("offline", "\u0e0b\u0e34\u0e07\u0e01\u0e4c\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: " + err.message);
+            showToast("\u26a0\ufe0f \u0e40\u0e01\u0e34\u0e14\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14: " + err.message);
+          });
+
+        if (editingRow) {
+          runner.updateScheduleItem(payload);
+        } else {
+          runner.addScheduleItem(payload);
+        }
+      } else {
+        if (!editingRow) {
+          state.schedule.push(Object.assign({ rowIndex: Date.now(), dateLabel: formatShortDate(payload.date), done: false }, payload));
+          saveCache(state);
+          renderAll();
+        }
+        showToast(editingRow ? "\u2705 \u0e41\u0e01\u0e49\u0e44\u0e02\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e41\u0e25\u0e49\u0e27 (\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27)" : "\u2705 \u0e40\u0e1e\u0e34\u0e48\u0e21\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e41\u0e25\u0e49\u0e27 (\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27)");
+      }
+    }
+
+    function confirmDeleteSchedule() {
+      var rowIndex = Number(document.getElementById("fRowIndex").value || 0);
+      if (!rowIndex) return;
+      if (!confirm("\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e25\u0e1a\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e19\u0e35\u0e49\u0e2d\u0e2d\u0e01\u0e08\u0e32\u0e01\u0e41\u0e1e\u0e25\u0e19\u0e41\u0e25\u0e30 Google Sheet \u0e43\u0e0a\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48?")) return;
+
+      closeModal("addSchedModal");
+      state.schedule = (state.schedule || []).filter(i => i.rowIndex !== rowIndex);
+      saveCache(state);
+      renderAll();
+
+      if (IS_GAS) {
+        setSyncStatus("loading", "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e25\u0e1a\u0e41\u0e16\u0e27\u0e43\u0e19 Google Sheet...");
+        google.script.run
+          .withSuccessHandler(data => {
+            state = data;
+            saveCache(data);
+            setSyncStatus("", "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e08\u0e32\u0e01 Sheet: " + data.updatedAt);
+            renderAll();
+            showToast("\ud83d\uddd1\ufe0f \u0e25\u0e1a\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e2d\u0e2d\u0e01\u0e08\u0e32\u0e01 Google Sheet \u0e41\u0e25\u0e49\u0e27");
+          })
+          .withFailureHandler(err => showToast("\u26a0\ufe0f \u0e25\u0e1a\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: " + err.message))
+          .deleteScheduleItem(rowIndex);
+      } else {
+        showToast("\ud83d\uddd1\ufe0f \u0e25\u0e1a\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e41\u0e25\u0e49\u0e27 (\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27)");
+      }
+    }
+
+    function openEditExpense(rowIndex) {
+      var exp = (state.expenses || []).find(e => e.rowIndex === rowIndex);
+      if (!exp) return;
+
+      document.getElementById("expModalTitle").textContent = "\u270f\ufe0f \u0e41\u0e01\u0e49\u0e44\u0e02\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22";
+      document.getElementById("eRowIndex").value = String(exp.rowIndex);
+      document.getElementById("eDate").value = new RegExp("^\\d{4}-\\d{2}-\\d{2}$").test(exp.date || "") ? exp.date : "2026-01-23";
+      document.getElementById("eCat").value = exp.category || "Food";
+      document.getElementById("eItem").value = exp.item || "";
+      document.getElementById("eCny").value = (exp.cny == null ? "" : exp.cny);
+      document.getElementById("ePayer").value = exp.payer || "\u0e01\u0e2d\u0e07\u0e01\u0e25\u0e32\u0e07";
+      document.getElementById("eNote").value = exp.note || "";
+      document.getElementById("expDeleteBtn").style.display = "inline-flex";
+      document.getElementById("expSubmitBtn").textContent = "\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e41\u0e01\u0e49\u0e44\u0e02";
+      openModal("addExpModal");
+    }
+
+    function submitExpense() {
+      var item = document.getElementById("eItem").value.trim();
+      var cny = parseFloat(document.getElementById("eCny").value);
+      if (!item || isNaN(cny)) return showToast("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e41\u0e25\u0e30\u0e22\u0e2d\u0e14\u0e40\u0e07\u0e34\u0e19\u0e2b\u0e22\u0e27\u0e19");
+
+      var editingRow = Number(document.getElementById("eRowIndex").value || 0);
+      var rate = Number((state.settings || {}).cnyRate || 4.85);
+      var payload = {
+        rowIndex: editingRow || undefined,
+        date: document.getElementById("eDate").value || "2026-01-23",
+        category: document.getElementById("eCat").value,
+        item: item,
+        cny: cny,
+        payer: document.getElementById("ePayer").value.trim() || "\u0e01\u0e2d\u0e07\u0e01\u0e25\u0e32\u0e07",
+        note: document.getElementById("eNote").value.trim()
+      };
+
+      closeModal("addExpModal");
+      if (editingRow) {
+        var target = (state.expenses || []).find(e => e.rowIndex === editingRow);
+        if (target) Object.assign(target, payload, { thb: +(cny * rate).toFixed(2) });
+        saveCache(state);
+        renderAll();
+      }
+
+      if (IS_GAS) {
+        setSyncStatus("loading", "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\u0e25\u0e07 Sheet...");
+        var runner = google.script.run
+          .withSuccessHandler(data => {
+            state = data;
+            saveCache(data);
+            setSyncStatus("", "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e08\u0e32\u0e01 Sheet: " + data.updatedAt);
+            renderAll();
+            showToast("\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\u0e25\u0e07 Google Sheet \u0e41\u0e25\u0e49\u0e27");
+          })
+          .withFailureHandler(err => showToast("\u26a0\ufe0f \u0e40\u0e01\u0e34\u0e14\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14: " + err.message));
+
+        if (editingRow) {
+          runner.updateExpenseItem(payload);
+        } else {
+          runner.addExpenseItem(payload);
+        }
+      } else {
+        if (!editingRow) {
+          state.expenses.push(Object.assign({ rowIndex: Date.now(), thb: +(cny * rate).toFixed(2) }, payload));
+          saveCache(state);
+          renderAll();
+        }
+        showToast("\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\u0e41\u0e25\u0e49\u0e27 (\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27)");
+      }
+    }
+
+    function confirmDeleteExpense() {
+      var rowIndex = Number(document.getElementById("eRowIndex").value || 0);
+      if (!rowIndex) return;
+      if (!confirm("\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e25\u0e1a\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\u0e19\u0e35\u0e49\u0e2d\u0e2d\u0e01\u0e08\u0e32\u0e01 Google Sheet \u0e43\u0e0a\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48?")) return;
+
+      closeModal("addExpModal");
+      state.expenses = (state.expenses || []).filter(e => e.rowIndex !== rowIndex);
+      saveCache(state);
+      renderAll();
+
+      if (IS_GAS) {
+        google.script.run
+          .withSuccessHandler(data => {
+            state = data;
+            saveCache(data);
+            renderAll();
+            showToast("\ud83d\uddd1\ufe0f \u0e25\u0e1a\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\u0e41\u0e25\u0e49\u0e27");
+          })
+          .withFailureHandler(err => showToast("\u26a0\ufe0f \u0e25\u0e1a\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: " + err.message))
+          .deleteExpenseItem(rowIndex);
+      } else {
+        showToast("\ud83d\uddd1\ufe0f \u0e25\u0e1a\u0e04\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e08\u0e48\u0e32\u0e22\u0e41\u0e25\u0e49\u0e27 (\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e23\u0e35\u0e27\u0e34\u0e27)");
+      }
+    }
+
+    function openTaxiCard(th, cn, hint) {
+      document.getElementById("taxiPlaceTh").textContent = th;
+      document.getElementById("taxiPlaceCn").textContent = cn;
+      document.getElementById("taxiMetroHint").textContent = hint ? "\ud83d\ude87 " + hint : "";
+      openModal("taxiModal");
+    }
+
+    function showHotelTaxi(kind) {
+      var s = state.settings || {};
+      if (kind === "xiling") {
+        openTaxiCard(s.xilingHotel || "\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e1a\u0e19\u0e40\u0e02\u0e32 Xiling", s.xilingHotelCn || "\u897f\u5cad\u96ea\u5c71\u6620\u96ea\u9152\u5e97", "\u0e41\u0e01\u0e49\u0e0a\u0e37\u0e48\u0e2d\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e08\u0e23\u0e34\u0e07\u0e44\u0e14\u0e49\u0e43\u0e19\u0e0a\u0e35\u0e15 Settings");
+      } else {
+        openTaxiCard(s.chengduHotel || "\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e43\u0e19\u0e40\u0e21\u0e37\u0e2d\u0e07\u0e40\u0e09\u0e34\u0e07\u0e15\u0e39", s.chengduHotelCn || "\u6210\u90fd\u6625\u7199\u8def\u592a\u53e4\u91cc\u9152\u5e97", "\u0e41\u0e01\u0e49\u0e0a\u0e37\u0e48\u0e2d\u0e42\u0e23\u0e07\u0e41\u0e23\u0e21\u0e08\u0e23\u0e34\u0e07\u0e44\u0e14\u0e49\u0e43\u0e19\u0e0a\u0e35\u0e15 Settings");
+      }
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("\ud83d\udccb \u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01 \"" + txt + "\" \u0e41\u0e25\u0e49\u0e27!"));
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("\ud83d\udccb \u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01 \"" + txt + "\" \u0e41\u0e25\u0e49\u0e27!");
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    var toastTimer;
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? "" : s).replace(new RegExp("[\x26\x3c\x3e\"']", "g"), c => ({ "\x26": "\x26amp;", "\x3c": "\x26lt;", "\x3e": "\x26gt;", "\"": "\x26quot;", "'": "\x26#39;" }[c]));
+    }
+    function escapeAttr(s) { return escapeHtml(s); }
+    function escapeJs(s) { return String(s == null ? "" : s).replace(new RegExp("\\\\", "g"), "\\\\").replace(new RegExp("'", "g"), "\\'").replace(new RegExp("\\n", "g"), " "); }
+
+    
+    var appInitialized = false;
+    function initApp() {
+      if (appInitialized) return;
+      var schedEl = document.getElementById("scheduleList");
+      if (!schedEl) return;
+      appInitialized = true;
+
+      var pillsEl = document.getElementById("dayPills");
+      if (pillsEl) {
+        pillsEl.addEventListener("scroll", updateDayArrows, { passive: true });
+        pillsEl.addEventListener("wheel", function(e) {
+          if (window.innerWidth < 768 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            pillsEl.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+      }
+      window.addEventListener("resize", updateDayArrows);
+
+      try {
+        renderAll();
+      } catch (err) {
+        schedEl.innerHTML = "\x3cdiv class=\"empty-state\"\x3e\u0e40\u0e01\u0e34\u0e14\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14\u0e43\u0e19\u0e01\u0e32\u0e23\u0e41\u0e2a\u0e14\u0e07\u0e1c\u0e25: " + escapeHtml(err.message) + "\x3c/div\x3e";
+      }
+      refreshFromSheet(false);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+    window.addEventListener("load", initApp);
+    setTimeout(initApp, 150);
+
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "visible" && IS_GAS) {
+        refreshFromSheet(false);
+      }
+    });
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+  </script>
+</body>
+</html>
