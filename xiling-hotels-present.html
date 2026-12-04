@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เลือกโรงแรมบนเขา Xiling Snow Mountain (25–26 ม.ค. 2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-grad: #f3ece0;
+      --card: #ffffff;
+      --card-2: #fdfbf7;
+      --border: rgba(184, 134, 11, 0.22);
+      --border-soft: rgba(15, 23, 42, 0.08);
+      --text: #1f2937;
+      --muted: #64748b;
+      --gold: #b8860b;
+      --gold-light: #d4af37;
+      --gold-bg: rgba(212, 175, 55, 0.12);
+      --rose: #be123c;
+      --green: #047857;
+      --shadow: 0 12px 32px rgba(138, 102, 20, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-grad), var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #111827;
+    }
+    .brand span.pill {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+    button:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+    button.primary {
+      background: linear-gradient(135deg, #c9a227, #a87900);
+      color: #ffffff;
+      font-weight: 600;
+      border: none;
+      box-shadow: 0 4px 14px rgba(184, 134, 11, 0.25);
+    }
+    button.primary:hover { color: #ffffff; opacity: 0.94; }
+    button.active-tab {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+    .slide { display: none; animation: fadeIn 0.25s ease; }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide 0: Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 12px; color: #111827; }
+    .hero p { color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .info-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .info-box .label { font-size: 0.75rem; color: var(--muted); }
+    .info-box .val { font-size: 0.96rem; font-weight: 600; margin-top: 4px; color: #111827; }
+    .alert-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(184, 134, 11, 0.35);
+      color: #785506;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .mini-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+    .mini-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(184, 134, 11, 0.14);
+    }
+    .mini-card img { width: 100%; height: 118px; object-fit: cover; display: block; background: #f1ece1; }
+    .mini-card .meta { padding: 10px 12px; }
+    .mini-card .meta .t { font-size: 0.86rem; font-weight: 600; color: #111827; }
+    .mini-card .meta .p { font-size: 0.78rem; color: var(--gold); margin-top: 2px; font-weight: 500; }
+
+    /* Hotel Slide */
+    .hotel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 26px;
+      box-shadow: var(--shadow);
+    }
+    .gallery-main {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #f1ece1;
+    }
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gallery-thumbs img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.72;
+      transition: all 0.15s;
+      display: block;
+      background: #f1ece1;
+    }
+    .gallery-thumbs img.active,
+    .gallery-thumbs img:hover {
+      opacity: 1;
+      border-color: var(--gold);
+      box-shadow: 0 4px 10px rgba(184, 134, 11, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+    .badge-green { background: rgba(4, 120, 87, 0.1); color: var(--green); border-color: rgba(4, 120, 87, 0.28); }
+
+    .hotel-title { font-size: 1.55rem; font-weight: 700; line-height: 1.25; color: #111827; }
+    .hotel-cn { color: var(--muted); font-size: 0.92rem; margin: 4px 0 14px; }
+    .price-bar {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .price-item .lbl { font-size: 0.74rem; color: var(--muted); }
+    .price-item .num { font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+
+    .list-block { margin-bottom: 14px; }
+    .list-block h3 { font-size: 0.9rem; margin-bottom: 6px; color: var(--gold); }
+    .list-block ul { padding-left: 18px; color: #334155; font-size: 0.88rem; line-height: 1.65; }
+    .con-title { color: var(--rose) !important; }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    a.btn-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #c9a227, #a87900);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(184, 134, 11, 0.25);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    a.btn-link:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    /* Slide 5: Comparison */
+    .compare-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--gold);
+      font-weight: 600;
+      background: var(--card-2);
+      border-bottom: 2px solid var(--border);
+    }
+    tr:hover td { background: rgba(212, 175, 55, 0.04); }
+    .summary-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: #475569;
+      line-height: 1.65;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(184, 134, 11, 0.25);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dot.active { width: 28px; background: var(--gold); }
+
+    @media (max-width: 880px) {
+      .hero, .hotel-card { grid-template-columns: 1fr; }
+      .gallery-main { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🏔️ Xiling Snow Mountain Hotels</span>
+      <span class="pill">25–26 ม.ค. 2027 · 4 คน (2 ห้อง)</span>
+    </div>
+    <div class="nav-controls" id="tabButtons">
+      <button onclick="goSlide(0)" data-idx="0">ภาพรวม</button>
+      <button onclick="goSlide(1)" data-idx="1">1. Maple Leaf</button>
+      <button onclick="goSlide(2)" data-idx="2">2. Yingxue</button>
+      <button onclick="goSlide(3)" data-idx="3">3. Scandina</button>
+      <button onclick="goSlide(4)" data-idx="4">4. Yangguang</button>
+      <button onclick="goSlide(5)" data-idx="5">📊 ตารางเทียบ</button>
+      <button class="primary" onclick="nextSlide()">ถัดไป ➔</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Slide 0: Cover -->
+    <section class="slide active" data-slide="0">
+      <div class="hero">
+        <div>
+          <span class="badge">โซนกลางเขา Yingxue Square (~2,200 ม.)</span>
+          <h1>เลือกที่พักบนเขา Xiling<br/>สำหรับแก๊ง 4 คน (1 คืน)</h1>
+          <p>
+            นอนโซนบนเขาติดลานสกี ตื่นเช้ามาเล่นสโนว์บอร์ด & ขึ้นยอดเขา Riyueping (3,250 ม.) ได้เลย ไม่ต้องต่อคิวกระเช้าขึ้นใหม่ตอนเช้า
+          </p>
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="label">วันเข้าพัก</div>
+              <div class="val">จันทร์ 25 – อังคาร 26 ม.ค. 2027</div>
+            </div>
+            <div class="info-box">
+              <div class="label">การเดินทาง (4 คน)</div>
+              <div class="val">Didi 6 ที่นั่ง จากเฉิงตู ~2–2.5 ชม.</div>
+            </div>
+            <div class="info-box">
+              <div class="label">จำนวนห้อง</div>
+              <div class="val">2 ห้อง (ห้องละ 2 คน)</div>
+            </div>
+            <div class="info-box">
+              <div class="label">เรตราคา</div>
+              <div class="val">วันธรรมดา (ประหยัดกว่าเสาร์-อาทิตย์)</div>
+            </div>
+          </div>
+          <div class="alert-box">
+            ⚠️ <strong>2 กฎเหล็กก่อนจอง:</strong><br/>
+            1. <strong>ต้องขึ้นกระเช้าช่วงที่ 1 ก่อน 17:00 น.</strong> ของวันที่ 25 ม.ค. (แนะนำออกจากเฉิงตู 07:30 น.)<br/>
+            2. <strong>เช็กแพ็กเกจรวม "ค่าเข้า + กระเช้าไป-กลับ"</strong> บน Trip.com จะคุ้มกว่าซื้อแยกหน้างาน
+          </div>
+        </div>
+
+        <div class="mini-cards" id="miniCardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Slides 1..4 rendered dynamically -->
+    <div id="hotelSlidesContainer"></div>
+
+    <!-- Slide 5: Comparison -->
+    <section class="slide" data-slide="5">
+      <div class="compare-wrap">
+        <h2 style="font-size: 1.4rem; color: #111827;">📊 ตารางเปรียบเทียบ 4 โรงแรมบนเขา Xiling</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>โรงแรม</th>
+              <th>ระดับ / งบต่อคน (หาร 2)</th>
+              <th>ทำเล & จุดเด่น</th>
+              <th>เหมาะกับใคร</th>
+              <th>ลิงก์จอง</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+        <div class="summary-note">
+          💡 <strong>ทริคเพิ่มเติมสำหรับ 4 คน:</strong> ฝากกระเป๋าใบใหญ่ไว้ที่โรงแรมเดิมในเฉิงตู แล้วพกแค่เป้สำหรับ 1 คืนขึ้นกระเช้า | เตรียมพาสปอร์ตตัวจริงทุกคน และเตรียมงบมัดจำอุปกรณ์สกีหน้างาน ~¥500/คน (ได้คืนตอนคืนของ)
+        </div>
+      </div>
+    </section>
+
+    <div class="dots" id="dots"></div>
+  </main>
+
+  <script>
+    const HOTELS = [
+      {
+        id: 'maple',
+        shortName: '1. Maple Leaf Hotel',
+        miniPrice: 'คุ้มค่าสุด · ~¥150–350/คน',
+        badgeClass: 'badge-green',
+        badgeText: '⭐ แนะนำ: คุ้มค่าที่สุด (Best Value)',
+        title: 'Xiling Snow Mountain Maple Leaf Hotel',
+        cn: '西岭雪山枫叶酒店',
+        tierCol: 'กลาง · ~¥150–350',
+        featureCol: 'เดิน ~100–300 ม. ถึงลานสกี ราคาคุ้มค่าที่สุด',
+        fitCol: 'เน้นคุ้ม ประหยัดงบ เอาเงินไปลงสกี/ของกิน',
+        prices: [
+          { lbl: 'ราคาต่อห้อง / คืน', num: '~¥300 – ¥700' },
+          { lbl: 'หาร 2 ต่อคน', num: '~¥150 – ¥350 (750–1,750฿)' }
+        ],
+        pros: [
+          'เดินแค่ 100–300 เมตรถึงลานสกี Yingxue Square และจุดขึ้นรถ',
+          'ประหยัดกว่า Yingxue และ Scandina เยอะ แต่ได้ทำเลบนเขาเหมือนกัน',
+          'มีฮีตเตอร์ในห้อง/พื้น และร้านอาหารอุ่นๆ (เช่น หม้อไฟเนื้อ) ในโรงแรม'
+        ],
+        cons: [
+          'ห้องพักสไตล์รีสอร์ทมาตรฐานอาจดูเรียบง่าย/เก่าเล็กน้อยในบางโซน',
+          'ของใช้บางอย่าง (เช่น ไดร์เป่าผม) อาจต้องขอที่เคาน์เตอร์'
+        ],
+        tripUrl: 'https://www.trip.com/hotels/detail/?cityEnName=Dayi&cityId=7716&hotelId=670035&checkIn=2027-01-25&checkOut=2027-01-26&adult=2&children=0&crn=1&ages=&curr=THB&barcurr=THB&hoteluniquekey=H4sIAAAAAAAA_-Ni4mKQUjA0MDAwNTQ2NdU1SLRITTZMNtY1sbQAQl1Dc2MzQwONaY9__FlsYmSgJRgf4hniYVhqkJqdY5ZaZWZWcopRytDcwtDc1MTU2NTC2ELPIik5NTwv3cjMxcfSgzGIzcLZyNjAOYpPijnEw0lRXn_JYWeJk_ZJrKl5uhERGU3iAI04DGKDAAAA&masterhotelid_tracelogid=100051355-0a8ec1c3-498989-173610&detailFilters=17%7C1%7E17%7E1*31%7C670035%7E31%7E670035*80%7C0%7C1%7E80%7E0*29%7C1%7E29%7E1%7C2&display=exavg&subStamp=1274&isCT=true&isFlexible=F&locale=en-XX',
+        images: [
+          'https://ak-d.tripcdn.com/images/1mc5m12000cv24t763ED6_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc3b12000cv23d180260_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc0112000cv24hacF0FF_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc6f12000aeuh3u59E9D_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc3b12000cv24ed8CFDB_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F'
+        ]
+      },
+      {
+        id: 'yingxue',
+        shortName: '2. Yingxue Hotel',
+        miniPrice: 'ติดลานสกีสุด · ระดับกลาง-บน',
+        badgeClass: '',
+        badgeText: '🎿 ทำเลดีที่สุด (Ski-in / Center)',
+        title: 'Yingxue Hotel (Xishe Yingxue)',
+        cn: '西岭雪山映雪酒店 / 西舍映雪酒店',
+        tierCol: 'กลาง–บน',
+        featureCol: 'ติดลานสกี Yingxue Square ใจกลางเลย ฮีตเตอร์พื้นดี',
+        fitCol: 'เน้นสะดวกสุด เดินออกจากห้องลงลานเลย',
+        prices: [
+          { lbl: 'ระดับราคา', num: 'ระดับกลาง – บน (สูงกว่า Maple Leaf)' }
+        ],
+        pros: [
+          'อยู่ใจกลาง <strong>Yingxue Square</strong> ก้าวออกจากโรงแรมก็เจอสกีและลานหิมะเลย',
+          'มีฮีตเตอร์พื้น (Floor Heating) ห้องดีไซน์อบอุ่นกว่า (บางห้องมีอ่างอาบน้ำ)',
+          'มักมีแพ็กเกจ <strong>รวมค่าเข้า + กระเช้าไป-กลับ</strong> และส่วนลดกระเช้า Riyueping 50%'
+        ],
+        cons: [
+          'เป็นโรงแรมยอดฮิตที่สุด ห้องมักเต็มไวในฤดูหนาว ต้องรีบจองล่วงหน้า',
+          'ราคาสูงกว่า Maple Leaf พอสมควร'
+        ],
+        tripUrl: 'https://www.trip.com/hotels/detail/?cityEnName=Dayi&cityId=7716&hotelId=436652&checkIn=2027-01-25&checkOut=2027-01-26&adult=2&children=0&crn=1&ages=&curr=THB&barcurr=THB&hoteluniquekey=H4sIAAAAAAAA_-Ni4mKQUjA0MDAwNTQ2NdU1SLRITTI1TdM1sbQAQl1DM3MLAwuNXQu-_llsYmSgJRgf4hniYVhqkJqdY5ZaZWZWcopRytDcwtDc1MTU2NTC2ELPIik5NTwv3cjMxcfSgzGIzdHN2dXJNIpPijnEw0lRXn_JYWeJk_ZJrKl5uhERGU3iAMUWuKSDAAAA&masterhotelid_tracelogid=100051355-0a8eb55f-498989-167808&detailFilters=17%7C1%7E17%7E1*31%7C436652%7E31%7E436652*80%7C0%7C1%7E80%7E0*29%7C1%7E29%7E1%7C2&display=exavg&subStamp=1104&isCT=true&isFlexible=F&locale=en-XX',
+        images: [
+          'https://dimg04.c-ctrip.com/images/1mc6l12000h4w7k86EC22_W_1280_853_R5_Q70.jpg',
+          'https://ak-d.tripcdn.com/images/0583812000souvrjkF380_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc5u12000dct3xgx6FB4_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc1b12000qzsjgv6138A_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F'
+        ]
+      },
+      {
+        id: 'scandina',
+        shortName: '3. Scandina Resort',
+        miniPrice: 'หรู/บ้านไม้ยุโรป · ~¥900–1,500+/คน',
+        badgeClass: '',
+        badgeText: '✨ หรู & ถ่ายรูปสวยสุด (Nordic Chalet)',
+        title: 'Xiling Snow Mountain Scandina Resort Hotel',
+        cn: '西岭雪山斯堪的纳度假酒店',
+        tierCol: 'หรู · ~¥900–1,500+',
+        featureCol: 'บ้านไม้สไตล์ยุโรป ถ่ายรูปสวยสุด อุ่นสุด มีสปา',
+        fitCol: 'เน้นถ่ายรูปสวย พักผ่อนหรูหรา งบไม่จำกัด',
+        prices: [
+          { lbl: 'ราคาต่อห้อง / คืน', num: '~¥1,800 – ¥3,000+' },
+          { lbl: 'หาร 2 ต่อคน', num: '~¥900 – ¥1,500+ (4,500–7,500฿+)' }
+        ],
+        pros: [
+          'วิลล่าบ้านไม้สไตล์นอร์ดิก/ยุโรป 8 หลัง บรรยากาศเหมือนอยู่สวิตเซอร์แลนด์',
+          'ห้องกว้างขวาง ฮีตเตอร์พื้น 24 ชม. อุ่นสบายที่สุด มีบริการ Butler และสปา/น้ำพุร้อน',
+          'มักมีสิทธิพิเศษเรื่องเข้าอุทยาน/กระเช้าสำหรับแขกที่เข้าพัก'
+        ],
+        cons: [
+          'ราคาสูงที่สุดบนเขา (เหมาะถ้าเพื่อนๆ อยากจัดเต็มสายถ่ายรูป & นอนสบายสุดๆ)'
+        ],
+        tripUrl: 'https://www.trip.com/hotels/detail/?cityEnName=Dayi&cityId=7716&hotelId=436654&checkIn=2027-01-25&checkOut=2027-01-26&adult=2&children=0&crn=1&ages=&curr=THB&barcurr=THB&hoteluniquekey=H4sIAAAAAAAA_-Ni4mKQkjc0MDAwNTQ2NdU1SLRITTZMNtY1sbQAQl0TMxMjC42Lv579XmxiZKAlGB_iGeJhWGqQmp1jllplZlZyilHK0NzC0NzUxNTY1MLYQs8iKTk1PC_dyMzFx9KDMYjN2cjA1M08ik-KOcTDSfGrDsfTWpmT9kmsqXm6EREZTeIADBtdzYIAAAA&masterhotelid_tracelogid=100051355-0a8ec1c3-498989-46428&detailFilters=17%7C1%7E17%7E1*31%7C436654%7E31%7E436654*80%7C0%7C1%7E80%7E0*29%7C1%7E29%7E1%7C2&display=exavg&subStamp=490&isCT=true&isFlexible=F&locale=en-XX',
+        images: [
+          'https://ak-d.tripcdn.com/images/0205l12000a8bj69p1412_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc3k12000qzp047411DB_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/0206p1200097wbhiaD52F_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc4c12000d5rbi9y8F21_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F'
+        ]
+      },
+      {
+        id: 'yangguang',
+        shortName: '4. Yangguang Holiday',
+        miniPrice: 'ตัวเลือกรองใกล้ลาน · ประหยัด-กลาง',
+        badgeClass: '',
+        badgeText: '🏔️ ตัวเลือกรองใกล้กระเช้า (Backup)',
+        title: 'Xiling Xueshan Yangguang Holiday Hotel',
+        cn: '西岭雪山阳光假日酒店',
+        tierCol: 'ประหยัด–กลาง',
+        featureCol: 'ใกล้ลานสกี & กระเช้า Riyueping',
+        fitCol: 'ตัวเลือกรอง เผื่อ 1–2 เต็ม',
+        prices: [
+          { lbl: 'ระดับราคา', num: 'ประหยัด – กลาง' }
+        ],
+        pros: [
+          'อยู่ติดโซน Yingxue Square และใกล้สถานีกระเช้าขึ้นยอดเขา Riyueping',
+          'มีฮีตเตอร์/ผ้าห่มไฟฟ้า และห้องอาหารจีนสำหรับกรุ๊ป',
+          'เป็นตัวเลือกสำรองที่ดีมากหาก Maple Leaf หรือ Yingxue เต็ม'
+        ],
+        cons: [
+          'โรงแรมเปิดมานาน (ตั้งแต่ปี 2008) สไตล์ห้องพักค่อนข้างคลาสสิก/เก่ากว่าเพื่อน'
+        ],
+        tripUrl: 'https://www.trip.com/hotels/detail/?cityEnName=Dayi&cityId=7716&hotelId=1585463&checkIn=2027-01-25&checkOut=2027-01-26&adult=2&children=0&crn=1&ages=&curr=THB&barcurr=THB&hoteluniquekey=H4sIAAAAAAAA_-Ni4mKQUjY0MDAwNTQ2NdU1SLRIMzIzNtM1sbQAQl1jIyMjUwtTY0uNKZ8__FlsYmSgJRgf4hniYVhqkJqdY5ZaZWZWcopRytDcwtDc1MTU2NTC2ELPIik5NTwv3cjMxcfSgzGIzczEzMDcMYpPijnEw0lRXn_JYWeJk_ZJrKl5uhERGU3iAJAjc0WGAAAA&masterhotelid_tracelogid=100051355-0a8f2636-498989-322258539&detailFilters=17%7C1%7E17%7E1*31%7C1585463%7E31%7E1585463*80%7C0%7C1%7E80%7E0*29%7C1%7E29%7E1%7C2&display=exavg&subStamp=1080&isCT=true&isFlexible=F&locale=en-XX',
+        images: [
+          'https://p2.ssl.qhimgs1.com/t018bfb7ae0e4419ee2.jpg',
+          'https://ak-d.tripcdn.com/images/1mc0a12000hhowt9u75D0_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/0203x12000crcauxd0CF9_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F',
+          'https://ak-d.tripcdn.com/images/1mc6012000cr0isl2B7A4_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F'
+        ]
+      }
+    ];
+
+    let current = 0;
+    let activeImgIdx = [0, 0, 0, 0];
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function renderAll() {
+      document.getElementById('miniCardsContainer').innerHTML = HOTELS.map((h, i) => `
+        <div class="mini-card" onclick="goSlide(${i + 1})">
+          <img src="${esc(h.images[0])}" alt="${esc(h.shortName)}" />
+          <div class="meta">
+            <div class="t">${esc(h.shortName)}</div>
+            <div class="p">${esc(h.miniPrice)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('hotelSlidesContainer').innerHTML = HOTELS.map((h, i) => {
+        const slideIdx = i + 1;
+        const selIdx = activeImgIdx[i] || 0;
+        const mainSrc = h.images[selIdx] || h.images[0];
+
+        return `
+        <section class="slide ${current === slideIdx ? 'active' : ''}" data-slide="${slideIdx}">
+          <div class="hotel-card">
+            <div>
+              <img id="main-img-${i}" class="gallery-main" src="${esc(mainSrc)}" alt="${esc(h.title)}" />
+              <div class="gallery-thumbs">
+                ${h.images.map((img, imgIdx) => `
+                  <img class="${imgIdx === selIdx ? 'active' : ''}" onclick="selectImg(${i}, ${imgIdx})" src="${esc(img)}" alt="photo ${imgIdx + 1}" />
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <span class="badge ${h.badgeClass}">${h.badgeText}</span>
+              <h2 class="hotel-title">${esc(h.title)}</h2>
+              <div class="hotel-cn">${esc(h.cn)}</div>
+              <div class="price-bar">
+                ${h.prices.map(p => `
+                  <div class="price-item">
+                    <div class="lbl">${esc(p.lbl)}</div>
+                    <div class="num">${esc(p.num)}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="list-block">
+                <h3>จุดเด่น</h3>
+                <ul>${h.pros.map(p => `<li>${p}</li>`).join('')}</ul>
+              </div>
+              <div class="list-block">
+                <h3 class="con-title">ข้อสังเกต</h3>
+                <ul>${h.cons.map(c => `<li>${c}</li>`).join('')}</ul>
+              </div>
+              <div class="card-actions">
+                <a class="btn-link" target="_blank" rel="noopener" href="${esc(h.tripUrl)}">🔗 ดูห้อง & ราคา 25–26 ม.ค. บน Trip.com</a>
+              </div>
+            </div>
+          </div>
+        </section>`;
+      }).join('');
+
+      document.getElementById('compareBody').innerHTML = HOTELS.map(h => `
+        <tr>
+          <td><strong>${esc(h.shortName)}</strong><br/><span style="color:var(--muted);font-size:.8rem">${esc(h.cn)}</span></td>
+          <td><strong>${esc(h.tierCol)}</strong></td>
+          <td>${esc(h.featureCol)}</td>
+          <td>${esc(h.fitCol)}</td>
+          <td><a target="_blank" rel="noopener" href="${esc(h.tripUrl)}" style="color:var(--gold);font-weight:600;text-decoration:none;">ดู Trip.com ↗</a></td>
+        </tr>
+      `).join('');
+    }
+
+    function selectImg(hotelIdx, imgIdx) {
+      activeImgIdx[hotelIdx] = imgIdx;
+      renderAll();
+    }
+
+    const dotsWrap = document.getElementById('dots');
+    for (let i = 0; i < 6; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goSlide(i);
+      dotsWrap.appendChild(d);
+    }
+
+    function goSlide(idx) {
+      current = (idx + 6) % 6;
+      document.querySelectorAll('.slide').forEach(s => {
+        s.classList.toggle('active', Number(s.dataset.slide) === current);
+      });
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+      document.querySelectorAll('#tabButtons button[data-idx]').forEach(b => {
+        b.classList.toggle('active-tab', Number(b.dataset.idx) === current);
+      });
+    }
+    function nextSlide() { goSlide(current + 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goSlide(current + 1);
+      if (e.key === 'ArrowLeft') goSlide(current - 1);
+    });
+
+    renderAll();
+    goSlide(0);
+  </script>
+</body>
+</html>
